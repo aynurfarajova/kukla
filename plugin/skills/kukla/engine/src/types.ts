@@ -1,0 +1,55 @@
+export type Ease = 'linear' | 'in' | 'out' | 'inOut' | 'settle';
+
+export type Key = {t: number; ease?: Ease; [k: string]: number | string | boolean | undefined};
+
+export type CellsAsset = {type: 'cells'; dir: string; cells: string[]; size: [number, number]; anchor: [number, number]; ref_h: number};
+export type RigPart = {id: string; img: string; x: number; y: number; pivot: [number, number]; z: 'front' | 'back'};
+export type RigAsset = {
+  type: 'rig'; dir: string; base: string; size: [number, number]; foot: [number, number]; height: number;
+  parts: RigPart[]; overlays?: Record<string, {img: string; x: number; y: number}>;
+};
+export type ImageAsset = {type: 'image'; src: string; depth?: string};
+export type SpritesAsset = {type: 'sprites'; dir: string; cells: string[]};
+export type Asset = CellsAsset | RigAsset | ImageAsset | SpritesAsset;
+
+export type RigMotion = {wave?: [number, number, number]; keys?: {t: number; a: number; ease?: Ease}[]};
+
+export type ActorLayer = {
+  kind: 'actor'; asset: string; x: number; y: number; h: number; rot?: number; flip?: boolean; depth?: number;
+  track?: Key[];
+  cells?: {t: number; cell: number}[];
+  cycle?: {cells: number[]; fps: number; from?: number; to?: number};
+  rig?: Record<string, RigMotion>;
+  overlays?: Record<string, {times: number[]; dur: number}>;
+  idle?: {breathe?: number; sway?: number};
+  shadow?: boolean | {strength?: number; width?: number};
+  light?: {brightness?: number; warm?: number; rim?: string};
+  extra?: boolean;
+};
+export type BgLayer = {kind: 'bg'; asset: string; depth?: number; overscan?: number; fit?: 'cover' | 'contain'};
+export type PropLayer = {kind: 'prop'; asset: string; x: number; y: number; h: number; depth?: number; track?: Key[]; shadow?: boolean; rot?: number};
+export type SpritesLayer = {
+  kind: 'sprites'; asset?: string; count: number; motion: 'fall' | 'float' | 'drift'; speed: number;
+  size: [number, number]; depth?: number; seed?: number; wind?: number; color?: string; opacity?: number;
+};
+export type GlowLayer = {kind: 'glow'; x: number; y: number; r: number; color: string; flicker?: number; depth?: number; strength?: number};
+export type Layer = ActorLayer | BgLayer | PropLayer | SpritesLayer | GlowLayer;
+
+export type Cam = {x: number; y: number; zoom: number; rot?: number};
+export type Transition = {kind: 'cut' | 'dissolve' | 'blob_wipe'; dur?: number; asset?: string; from?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r'};
+export type Shot = {id: string; dur: number; layers: Layer[]; camera?: {from: Cam; to?: Cam; ease?: Ease}; in?: Transition; grade?: Partial<Grade>};
+
+export type Grade = {tint: string; tint_amount: number; vignette: number; grain: number; bloom: number};
+export type Caption = {t0: number; t1: number; text: string; y?: number};
+export type Scene = {
+  film: {name: string; fps: number; on: number; width: number; height: number; style: string; safe?: 'reels' | 'none'; camera_on?: number; boil_px?: number; breathe?: number};
+  assets: Record<string, Asset>;
+  shots: Shot[];
+  grade?: Grade;
+  shadow?: {kind: 'contact' | 'drop'; strength: number; width: number; offset?: [number, number]; blur?: number};
+  captions?: Caption[];
+  caption_style?: {font: string; weight: number; size: number; color: string; stroke: string};
+  end_card?: {logo?: string; motto?: string; title?: string; dur: number; bg?: string; color?: string; accent?: string};
+  audio?: {mix?: string};
+  loop?: boolean;
+};
