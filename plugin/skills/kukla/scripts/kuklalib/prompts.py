@@ -30,6 +30,8 @@ def fill(st: dict, kind: str, **slots) -> str:
     base = {"material": st["material"], "camera": st["camera"]}
     if "light" in slots and slots["light"] in st.get("light", {}):
         slots["light"] = st["light"][slots["light"]]
+    if slots.get("light"):
+        slots["light"] = slots["light"][0].upper() + slots["light"][1:]
     base.update({k: v for k, v in slots.items() if v is not None})
     missing = sorted(set(re.findall(r"{(\w+)}", tpl)) - set(base))
     if missing:
