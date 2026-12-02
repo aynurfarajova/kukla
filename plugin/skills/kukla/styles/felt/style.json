@@ -1,6 +1,9 @@
 {
   "id": "felt",
-  "name": {"en": "Needle felt", "az": "Keçə"},
+  "name": {
+    "en": "Needle felt",
+    "az": "Keçə"
+  },
   "one_liner": {
     "en": "Soft needle-felted wool puppets in a cosy handmade miniature set, fuzzy fibres catching the light.",
     "az": "Yumşaq keçə kuklalar, əl işi miniatür dekorda, işığı tutan tüklü liflər."
@@ -12,14 +15,15 @@
     "sheet": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: {subject}. Same materials, colours, proportions and size in every pose. {n} poses arranged in a strict grid of {rows} rows by {cols} columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: {poses}. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
     "closeup": "Close-up reaction sheet of the exact same puppet as in the reference image: {subject}. Head and shoulders, same materials and colours. {n} expressions in a strict grid of {rows} rows by {cols} columns, each centred in its own equal cell with empty space between cells, same scale: {poses}. Plain flat medium grey seamless background (#8a8a8a), even soft light, no text.",
     "variant": "Edit the reference image: {change}. Keep everything else exactly the same: same puppet, same pose, same framing, same position, same scale, same lighting, same plain grey background.",
-    "background": "Empty miniature stop-motion film set, {scene}. Every element handmade from {material}. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the {stage} third where a puppet can stand. {light}. {camera}, cinematic composition, {aspect} frame. No characters, no animals, no people, no text, no logos.",
+    "background": "Empty miniature stop-motion film set, {scene}. Every element made of {material}. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the {stage} third where a puppet can stand. {light}. {camera}, cinematic composition, {aspect} frame. No characters, no animals, no people, no text, no logos.",
     "background_view": "Same handmade miniature set as in the reference image, {view}. Same materials, palette, props and lighting. No characters, no animals, no people, no text.",
     "prop": "Single handmade miniature prop: {subject}, made of {material}. Centred, whole object in frame with empty margin, plain flat medium grey seamless background (#8a8a8a), soft even light. {camera}. No text.",
     "fx": "Sprite sheet of small handmade effect elements: {subject}, made of {material}. {n} separate pieces in a strict grid of {rows} rows by {cols} columns, each centred in its own cell, nothing touching. Plain flat medium grey seamless background (#8a8a8a), even light, no text.",
     "texture": "Extreme macro photograph filling the whole frame edge to edge: {subject}. Seamless, evenly lit, no objects, no text."
   },
   "light": {
-    "night": "cool moonlit blue ambient light with small warm amber practical lights glowing (lanterns, windows), soft rim light, gentle haze",
+    "night": "cool moonlit blue ambient light only, no lamps or glowing windows, soft rim light, gentle haze",
+    "night_lights": "cool moonlit blue ambient light with small warm amber practical lights glowing (lanterns, windows), soft rim light, gentle haze",
     "day": "soft overcast daylight through a window, warm bounce light, gentle shadows",
     "golden": "low warm golden-hour sun from the side, long soft shadows, warm highlights and cool shadows"
   },
@@ -28,8 +32,30 @@
     "texture": "loose fluffy white carded wool roving, soft fibrous clouds of raw wool, cool soft light",
     "duration": 0.6
   },
-  "grade": {"tint": "#1b2a52", "tint_amount": 0.06, "vignette": 0.32, "grain": 0.035, "bloom": 0.25},
-  "motion": {"on": 2, "boil_px": 0.5, "breathe": 0.012, "idle_sway_deg": 0, "settle": 0.18},
-  "shadow": {"kind": "contact", "strength": 0.45, "width": 0.75},
-  "subtitle": {"font": "Montserrat", "weight": 800, "size": 0.045, "color": "#fff8ee", "stroke": "#1b2238"}
+  "grade": {
+    "tint": "#1b2a52",
+    "tint_amount": 0.06,
+    "vignette": 0.32,
+    "grain": 0.035,
+    "bloom": 0.25
+  },
+  "motion": {
+    "on": 2,
+    "boil_px": 0.5,
+    "breathe": 0.012,
+    "idle_sway_deg": 0,
+    "settle": 0.18
+  },
+  "shadow": {
+    "kind": "contact",
+    "strength": 0.45,
+    "width": 0.75
+  },
+  "subtitle": {
+    "font": "Montserrat",
+    "weight": 800,
+    "size": 0.045,
+    "color": "#fff8ee",
+    "stroke": "#1b2238"
+  }
 }
