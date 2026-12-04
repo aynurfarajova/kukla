@@ -1,0 +1,21 @@
+name: Bug report
+description: Something in the pipeline broke or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected and what you got. Attach out/contact.jpg or a still if it is visual.
+    validations:
+      required: true
+  - type: input
+    id: style
+    attributes:
+      label: Style
+      placeholder: felt / papercraft / patchwork / clay
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 15, Python 3.12, Node 20, kukla 0.1.0"

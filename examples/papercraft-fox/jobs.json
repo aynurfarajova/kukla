@@ -1,0 +1,134 @@
+[
+  {
+    "id": "char_fox",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single small paper fox puppet built from layered orange, rust and cream cut paper, big pointed ears with cream inner layer, bushy tail with a white paper tip curled beside it, tiny black eyes, small black nose, sitting upright and smiling, made of layered handmade cut paper and thin cardstock, crisp hand-cut edges with tiny irregularities, visible paper fibre grain, subtle folds and scored creases, matte paper, layers separated by small gaps casting soft shadows. Full body, standing upright, front three-quarter view, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_fox.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_meadow",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a pop-up book meadow at sunrise: layered rolling paper hills in soft greens, a few round paper trees, small paper clouds on thin threads and a pale peach paper sun, the open page edge visible at the bottom. Every element made of layered handmade cut paper and thin cardstock, crisp hand-cut edges with tiny irregularities, visible paper fibre grain, subtle folds and scored creases, matte paper, layers separated by small gaps casting soft shadows. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Low warm golden-hour sun from the side, long soft shadows, warm highlights and cool shadows. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting, cinematic composition, 4:5 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "4:5"
+    },
+    "out": "raw/bg_meadow.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "fx_birds",
+    "kind": "fx",
+    "model": "image",
+    "prompt": "Sprite sheet of small handmade effect elements: small origami paper birds in flight, wings in different positions, white and pale blue paper, made of layered handmade cut paper and thin cardstock, crisp hand-cut edges with tiny irregularities, visible paper fibre grain, subtle folds and scored creases, matte paper, layers separated by small gaps casting soft shadows. 4 separate pieces in a strict grid of 2 rows by 2 columns, each centred in its own cell, nothing touching. Plain flat medium grey seamless background (#8a8a8a), even light, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/fx_birds.png",
+    "meta": {
+      "rows": 2,
+      "cols": 2,
+      "n": 4,
+      "neutral": 0,
+      "poses": []
+    },
+    "status": "recipe",
+    "cost": 0.0396
+  },
+  {
+    "id": "blink_fox",
+    "kind": "variant",
+    "model": "edit",
+    "prompt": "Edit the reference image: the fox's eyes are gently closed as thin curved paper slits, nothing else changes. Keep everything else exactly the same: same puppet, same pose, same framing, same position, same scale, same lighting, same plain grey background.",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/blink_fox.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0613
+  },
+  {
+    "id": "seg_fox_ear_l",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "prompt": "left ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_fox_ear_l.png",
+    "meta": {
+      "text": "left ear"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_fox_ear_r",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "prompt": "right ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_fox_ear_r.png",
+    "meta": {
+      "text": "right ear"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_fox_tail",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "prompt": "tail",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_fox_tail.png",
+    "meta": {
+      "text": "tail"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  }
+]

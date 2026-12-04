@@ -1,0 +1,112 @@
+[
+  {
+    "id": "char_bear",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single small stitched patchwork teddy bear puppet sewn from mixed cotton prints (mustard gingham body, rose floral ears, teal polka-dot paws), two shiny black button eyes, a red felt heart patch on its belly, embroidered smile, standing upright with arms slightly away from the body, made of handmade patchwork fabric: small sewn panels of cotton in mixed prints (gingham, tiny florals, polka dots, ticking stripes) joined with visible hand running stitches in contrasting thread, soft stuffed padding, slightly puckered seams, frayed raw edges here and there, button and felt appliqué details, matte woven textile texture. Full body, standing upright, front three-quarter view, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop textile miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_bear.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_room",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a cosy quilted living room corner: a patchwork armchair, a round braided rag rug, a window with gingham fabric curtains showing soft daylight, a basket of yarn balls, a small stitched picture frame on the wall. Every element made of handmade patchwork fabric: small sewn panels of cotton in mixed prints (gingham, tiny florals, polka dots, ticking stripes) joined with visible hand running stitches in contrasting thread, soft stuffed padding, slightly puckered seams, frayed raw edges here and there, button and felt appliqué details, matte woven textile texture. Built as a real quilted tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Soft warm daylight from a window, gentle bounce light, cosy shadows. Macro photograph of a real tabletop textile miniature, 50mm macro lens, shallow depth of field, soft photographic lighting, cinematic composition, 4:5 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "4:5"
+    },
+    "out": "raw/bg_room.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "blink_bear",
+    "kind": "variant",
+    "model": "edit",
+    "prompt": "Edit the reference image: the bear's button eyes are replaced by two small embroidered curved lines, eyes closed in a happy squint, nothing else changes. Keep everything else exactly the same: same puppet, same pose, same framing, same position, same scale, same lighting, same plain grey background.",
+    "refs": [
+      "raw/char_bear.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/blink_bear.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0613
+  },
+  {
+    "id": "seg_bear_arm",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_bear.png"
+    ],
+    "params": {
+      "prompt": "right arm",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_bear_arm.png",
+    "meta": {
+      "text": "right arm"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_bear_ear_l",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_bear.png"
+    ],
+    "params": {
+      "prompt": "left ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_bear_ear_l.png",
+    "meta": {
+      "text": "left ear"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_bear_ear_r",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_bear.png"
+    ],
+    "params": {
+      "prompt": "right ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_bear_ear_r.png",
+    "meta": {
+      "text": "right ear"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  }
+]

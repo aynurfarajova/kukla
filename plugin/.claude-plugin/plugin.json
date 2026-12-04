@@ -1,7 +1,22 @@
 {
   "name": "kukla",
   "version": "0.1.0",
-  "description": "Stop-motion puppet films (felt, papercraft, clay) from one line. Images from fal.ai, motion in Remotion, hybrid rigs, cost approval before any spend.",
-  "author": {"name": "NeuroPuls AI Agency (Aynur Farajova)"},
-  "keywords": ["stop-motion", "animation", "remotion", "fal", "felt", "papercraft", "claymation"]
+  "description": "Stop-motion puppet films (felt, papercraft, patchwork, clay) from one line. fal.ai draws, Remotion moves, hybrid rigs, local matting, cost approval before any spend.",
+  "author": {
+    "name": "Aynur Farajova",
+    "url": "https://github.com/aynurfarajova"
+  },
+  "keywords": [
+    "stop-motion",
+    "animation",
+    "remotion",
+    "fal",
+    "felt",
+    "papercraft",
+    "claymation",
+    "patchwork"
+  ],
+  "homepage": "https://github.com/aynurfarajova/kukla",
+  "repository": "https://github.com/aynurfarajova/kukla",
+  "license": "MIT"
 }

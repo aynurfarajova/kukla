@@ -86,13 +86,15 @@ def cmd_prompt(a):
         slots.update({"n": n, "rows": rows, "cols": cols, "poses": P.poses_text(poses) if poses else ""})
         meta.update({"rows": rows, "cols": cols, "n": n, "neutral": a.neutral, "poses": poses})
         params["aspect_ratio"] = {1: "1:1", 2: "16:9", 3: "16:9", 4: "16:9"}.get(cols, "16:9") if rows <= 2 else "4:3"
-    elif a.kind in ("background", "background_view"):
+    elif a.kind in ("background", "background_view", "set_variant"):
         params["aspect_ratio"] = fj["aspect"]
     elif a.kind in ("character", "prop"):
         params["aspect_ratio"] = "3:4" if a.kind == "character" else "1:1"
+    elif a.kind == "variant":
+        params["aspect_ratio"] = "auto"
     elif a.kind == "texture":
         params["aspect_ratio"] = fj["aspect"]
-    if a.kind in ("sheet", "closeup", "variant", "background_view") and not refs:
+    if a.kind in ("sheet", "closeup", "variant", "set_variant", "background_view") and not refs:
         raise SystemExit(f"{a.kind} needs --refs (the character sheet or main background) for consistency")
     text = P.fill(st, a.kind, **{k: v for k, v in slots.items() if v is not None})
     if a.extra:
@@ -140,9 +142,12 @@ def cmd_jobs(a):
     q = Queue(Path(a.film))
     jobs = q.ready() if a.ready else q.pending()
     if a.export:
+        # references that are outputs of finished jobs are already on fal's CDN: reuse those URLs, no upload
+        hosted = {d.out: d.result_url for d in q.jobs if d.status == "done" and d.result_url.startswith("http")}
         out = []
         for j in jobs:
-            out.append({"id": j.id, "refs": j.refs, "estimate": j.estimate(), **q.payload(j, ["<upload " + r + ">" for r in j.refs])})
+            urls = [hosted.get(r, "<upload " + r + ">") for r in j.refs]
+            out.append({"id": j.id, "refs": j.refs, "estimate": j.estimate(), **q.payload(j, urls)})
         print(json.dumps({"token": q.token(q.pending()), "jobs": out}, indent=2, ensure_ascii=False))
     else:
         for j in q.jobs:
@@ -167,15 +172,7 @@ def cmd_ingest(a):
 
 def cmd_cutout(a):
     rgba = A.load_rgba(a.src)
-    if A.has_alpha(rgba):
-        out = A.clean_haze(rgba)
-        how = "existing alpha, haze cleaned"
-    else:
-        out, qual = A.key_flat(rgba)
-        how = f"local key (background uniformity {qual:.2f})"
-        if qual < 0.55 and not a.force:
-            raise SystemExit(f"background is not flat enough for a clean local key ({qual:.2f}). Queue a fal cut-out: "
-                             f"`kukla.py tool <film> {Path(a.src).stem}_cut --model cutout --src {a.src}` (about $0.002)")
+    out, how = A.matte(rgba, a.method)
     A.save_rgba(out, a.out)
     print(f"{a.out}: {how}; haze {A.haze_ratio(out):.1%}")
 
@@ -183,9 +180,11 @@ def cmd_cutout(a):
 def cmd_slice(a):
     film = Path(a.film)
     rgba = A.load_rgba(a.src)
-    if not A.has_alpha(rgba):
-        rgba, qual = A.key_flat(rgba)
-        print(f"keyed sheet background locally (uniformity {qual:.2f})")
+    if not a.grid:
+        rgba, how = A.matte_sheet(rgba, a.rows, a.cols)
+    else:
+        rgba, how = A.matte_sheet(rgba, a.rows, a.cols)
+    print(f"cut-out: {how}")
     cells, warns = A.slice_sheet(rgba, a.rows, a.cols, a.n, "grid" if a.grid else "subject")
     for w in warns:
         print("warning:", w)
@@ -216,7 +215,8 @@ def cmd_rig(a):
     src = a.base
     rg = A.load_rgba(src)
     if not A.has_alpha(rg):
-        rg, _ = A.key_flat(rg)
+        rg, how = A.matte(rg)
+        print(f"cut-out: {how}")
         tmp = film / "assets" / "rigs" / f"{a.name}_cut.png"
         A.save_rgba(rg, tmp)
         src = tmp
@@ -263,9 +263,7 @@ def cmd_bg(a):
 
 def cmd_prop(a):
     film = Path(a.film)
-    rgba = A.load_rgba(a.src)
-    if not A.has_alpha(rgba):
-        rgba, _ = A.key_flat(rgba)
+    rgba, _ = A.matte(A.load_rgba(a.src))
     x0, y0, x1, y1 = A.bbox_of(rgba[..., 3])
     rgba = A.pad(rgba[y0:y1, x0:x1], 4)
     out = film / "assets" / "props" / f"{a.name}.png"
@@ -330,9 +328,9 @@ def cmd_setup(a):
     shutil.copytree(ENGINE, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("node_modules", "out"))
     subprocess.run(["npm", "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=dst, check=True)
     try:
-        import cv2, scipy  # noqa: F401
+        import cv2, scipy, rembg  # noqa: F401
     except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless", "numpy", "pillow", "scipy"], check=False)
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless", "numpy", "pillow", "scipy", "rembg[cpu]"], check=False)
     print(f"engine ready at {dst}")
 
 
@@ -397,7 +395,7 @@ def main():
 
     p = sub.add_parser("prompt", help="queue one generation job from a style template")
     p.add_argument("film"); p.add_argument("id")
-    p.add_argument("--kind", required=True, choices=["character", "sheet", "closeup", "variant", "background", "background_view", "prop", "fx", "texture"])
+    p.add_argument("--kind", required=True, choices=["character", "sheet", "closeup", "variant", "set_variant", "background", "background_view", "prop", "fx", "texture"])
     for k in ("subject", "scene", "stage", "light", "view", "change", "poses", "refs", "extra", "model"):
         p.add_argument(f"--{k}")
     p.add_argument("--n", type=int, default=4); p.add_argument("--rows", type=int); p.add_argument("--cols", type=int)
@@ -415,7 +413,7 @@ def main():
     p.add_argument("film"); p.add_argument("id"); p.add_argument("url"); p.add_argument("--cost", type=float); p.add_argument("--more", nargs="*")
     p.set_defaults(f=cmd_ingest)
 
-    p = sub.add_parser("cutout"); p.add_argument("src"); p.add_argument("out"); p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_cutout)
+    p = sub.add_parser("cutout"); p.add_argument("src"); p.add_argument("out"); p.add_argument("--method", default="auto", choices=["auto", "isnet", "key"]); p.set_defaults(f=cmd_cutout)
     p = sub.add_parser("slice"); p.add_argument("film"); p.add_argument("src"); p.add_argument("--name", required=True)
     p.add_argument("--rows", type=int, required=True); p.add_argument("--cols", type=int, required=True); p.add_argument("--n", type=int)
     p.add_argument("--neutral", type=int, default=0); p.add_argument("--grid", action="store_true"); p.set_defaults(f=cmd_slice)

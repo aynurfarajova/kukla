@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pillow opencv-python-headless scipy pytest
+      - run: pytest -q tests
+
+  engine:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugin/skills/kukla/engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npx tsc --noEmit -p .
+
+  render:
+    needs: [python, engine]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy pillow opencv-python-headless scipy
+      - run: cd plugin/skills/kukla/engine && npm install --no-audit --no-fund
+      - name: Offline film (placeholder puppets, no fal credits)
+        env:
+          KUKLA_MATTE: key
+        run: |
+          K="python plugin/skills/kukla/scripts/kukla.py"
+          $K init /tmp/films/ci --style felt --size landscape --dur 4
+          $K placeholder /tmp/films/ci
+          $K rig /tmp/films/ci /tmp/films/ci/raw/char_bunny.png --name bunny --part ear_l=/tmp/films/ci/raw/mask_ear_l.png --part ear_r=/tmp/films/ci/raw/mask_ear_r.png
+          $K bg /tmp/films/ci /tmp/films/ci/raw/bg_forest.png --name forest
+          $K catalog /tmp/films/ci
+          python - <<'PY'
+          import json
+          p='/tmp/films/ci/scene.json'; sc=json.load(open(p))
+          sc['shots']=[{"id":"s1","dur":2,"layers":[{"kind":"bg","asset":"forest","depth":0},
+            {"kind":"actor","asset":"bunny","x":0.5,"y":0.9,"h":0.6,"rig":{"ear_l":{"wave":[6,0.5,0]}},"idle":{"breathe":0.012}},
+            {"kind":"sprites","count":40,"motion":"fall","speed":0.1,"size":[0.004,0.012],"depth":0.9}]}]
+          json.dump(sc,open(p,'w'))
+          PY
+          $K render /tmp/films/ci --still 1.0 --preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-still
+          path: /tmp/films/ci/out/*.png

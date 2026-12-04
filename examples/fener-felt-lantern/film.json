@@ -1,0 +1,12 @@
+{
+  "name": "fener",
+  "style": "felt",
+  "size": "portrait",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "duration": 20.0,
+  "lang": "az",
+  "budget_usd": 3.0,
+  "kukla": "0.1.0"
+}

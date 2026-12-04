@@ -1,12 +1,28 @@
 {
   "name": "neuropuls",
-  "owner": {"name": "NeuroPuls AI Agency (Aynur Farajova)"},
+  "owner": {
+    "name": "Aynur Farajova (NeuroPuls AI Agency)",
+    "url": "https://github.com/aynurfarajova"
+  },
   "description": "Film-making skills from NeuroPuls AI Agency.",
   "plugins": [
     {
       "name": "kukla",
       "source": "./plugin",
-      "description": "Stop-motion puppet films from one line: fal.ai draws, code moves, you approve every cent."
+      "description": "Stop-motion puppet films from one line: fal.ai draws, code moves, you approve every cent.",
+      "version": "0.1.0",
+      "homepage": "https://github.com/aynurfarajova/kukla",
+      "license": "MIT",
+      "keywords": [
+        "stop-motion",
+        "animation",
+        "remotion",
+        "fal",
+        "felt",
+        "papercraft",
+        "patchwork",
+        "claymation"
+      ]
     }
   ]
 }

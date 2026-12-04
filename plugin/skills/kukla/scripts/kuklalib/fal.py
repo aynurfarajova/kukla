@@ -70,6 +70,7 @@ class Queue:
         self.path.write_text(json.dumps([asdict(j) for j in self.jobs], indent=2, ensure_ascii=False))
 
     def add(self, job: Job, replace=False) -> Job:
+        job.out = job.out or f"raw/{job.id}.png"
         for i, j in enumerate(self.jobs):
             if j.id == job.id:
                 if j.status == "done" and not replace:
@@ -81,7 +82,6 @@ class Queue:
                 self.jobs[i] = job
                 self.save()
                 return job
-        job.out = job.out or f"raw/{job.id}.png"
         self.jobs.append(job)
         self.save()
         return job
@@ -147,6 +147,7 @@ class Queue:
 
     def ingest(self, jid: str, url: str, cost: float | None = None):
         job = self.get(jid)
+        job.out = job.out or f"raw/{job.id}.png"
         out = self.film / job.out
         out.parent.mkdir(parents=True, exist_ok=True)
         if url.startswith("data:"):

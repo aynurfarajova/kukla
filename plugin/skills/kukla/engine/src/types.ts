@@ -25,14 +25,16 @@ export type ActorLayer = {
   shadow?: boolean | {strength?: number; width?: number};
   light?: {brightness?: number; warm?: number; rim?: string};
   extra?: boolean;
+  show?: [number, number];
 };
-export type BgLayer = {kind: 'bg'; asset: string; depth?: number; overscan?: number; fit?: 'cover' | 'contain'};
+export type BgLayer = {kind: 'bg'; asset: string; depth?: number; overscan?: number; fit?: 'cover' | 'contain'; show?: [number, number]; fade?: number};
 export type PropLayer = {kind: 'prop'; asset: string; x: number; y: number; h: number; depth?: number; track?: Key[]; shadow?: boolean; rot?: number};
 export type SpritesLayer = {
   kind: 'sprites'; asset?: string; count: number; motion: 'fall' | 'float' | 'drift'; speed: number;
   size: [number, number]; depth?: number; seed?: number; wind?: number; color?: string; opacity?: number;
+  cycle_fps?: number; dir?: 1 | -1; band?: [number, number]; show?: [number, number];
 };
-export type GlowLayer = {kind: 'glow'; x: number; y: number; r: number; color: string; flicker?: number; depth?: number; strength?: number};
+export type GlowLayer = {kind: 'glow'; x: number; y: number; r: number; color: string; flicker?: number; depth?: number; strength?: number; track?: Key[]; show?: [number, number]};
 export type Layer = ActorLayer | BgLayer | PropLayer | SpritesLayer | GlowLayer;
 
 export type Cam = {x: number; y: number; zoom: number; rot?: number};

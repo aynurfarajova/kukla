@@ -38,21 +38,56 @@ def build(base_png, parts: dict[str, str], out_dir, z: dict[str, str] | None = N
     fill_px = fill_px or max(9, int(an["height"] * 0.09))
     rig = {"base": "body.png", "size": [W, H], "foot": an["foot"], "height": an["height"], "parts": []}
     union = np.zeros((H, W), np.float32)
-    masks = {}
+    raw = {}
     for name, mp in parts.items():
         m = _mask(mp, (H, W)) * (alpha > 0.3)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
-        # take the part's soft fringe with it, or a ghost outline stays on the body
-        m = cv2.dilate(m, np.ones((7, 7), np.uint8)) * (alpha > 0.02)
         if m.sum() < 25:
             print(f"warning: part {name} mask is empty, skipped")
             continue
-        masks[name] = m
-        union = np.maximum(union, m)
+        raw[name] = m
+    # fibre halos are wider than any mask: give every soft pixel to its nearest core (body or part),
+    # so no ghost outline stays behind on the body and no halo is cut off a part
+    names = list(raw)
+    any_part = np.zeros((H, W), bool)
+    for m in raw.values():
+        any_part |= m > 0
+    # SAM masks hug the solid part; its fibre rim (even if opaque) sits just outside. Keep the body core
+    # a few pixels away from every part so that rim is decided by distance, not handed to the body.
+    an0 = anchors(alpha)
+    rim = max(5, int(an0["height"] * 0.018))
+    near_part = cv2.dilate(any_part.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rim + 1, 2 * rim + 1))) > 0
+    body_core = (alpha > 0.5) & ~near_part
+    dists = [cv2.distanceTransform((~body_core).astype(np.uint8), cv2.DIST_L2, 5)]
+    for nm in names:
+        dists.append(cv2.distanceTransform((raw[nm] == 0).astype(np.uint8), cv2.DIST_L2, 5))
+    owner = np.argmin(np.stack(dists), axis=0)
+    # islands of "body" cut off from the main body (ear tips SAM missed, stray fibres) belong to a part
+    bodyish = ((owner == 0) & (alpha > 0.3)).astype(np.uint8)
+    k_, lab_, st_, _ = cv2.connectedComponentsWithStats(bodyish, 8)
+    if k_ > 2:
+        main = 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))
+        for j in range(1, k_):
+            if j == main:
+                continue
+            isl = lab_ == j
+            best = 1 + int(np.argmin([d[isl].mean() for d in dists[1:]]))
+            owner[isl] = best
+        # the faint halo around a reassigned island follows it
+        soft = (owner == 0) & (alpha <= 0.3) & (alpha > 0.01)
+        if soft.any():
+            near_isl = np.argmin(np.stack([cv2.distanceTransform((owner != i).astype(np.uint8), cv2.DIST_L2, 3)
+                                           for i in range(len(names) + 1)]), axis=0)
+            owner[soft] = near_isl[soft]
+    masks = {}
+    for i, nm in enumerate(names, start=1):
+        # rim pixels go to the part unless they are clearly closer to the body core
+        own = (owner == i) | ((dists[i] <= rim) & (dists[0] > rim * 0.6) & (owner != 0) | (dists[i] <= rim) & (owner == 0) & (dists[0] > dists[i]))
+        masks[nm] = (own & (alpha > 0.01)).astype(np.float32)
+        union = np.maximum(union, masks[nm])
     rest = alpha * (1 - union)
     for name, m in masks.items():
-        soft = cv2.GaussianBlur(m, (0, 0), feather)
-        part = np.dstack([base[..., :3], alpha * np.clip(soft * 1.4, 0, 1)])
+        part = np.dstack([base[..., :3], alpha * m])
         x0, y0, x1, y1 = bbox_of(part[..., 3])
         x0, y0, x1, y1 = max(0, x0 - 4), max(0, y0 - 4), min(W, x1 + 4), min(H, y1 + 4)
         save_rgba(part[y0:y1, x0:x1], out / f"{name}.png")
@@ -75,7 +110,8 @@ def build(base_png, parts: dict[str, str], out_dir, z: dict[str, str] | None = N
         win[wy0:wy1, wx0:wx1] = rest_m[wy0:wy1, wx0:wx1]
         k_, lab_, st_, _ = cv2.connectedComponentsWithStats(win, 8)
         hole = np.zeros((H, W), bool)
-        if k_ > 1:
+        # a part that sits behind the body covered nothing: no fill (filling would paint a blob over it)
+        if k_ > 1 and (z or {}).get(name, "front") != "back":
             touch = [j for j in range(1, k_) if (lab_[ring > 0] == j).any()] or [1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))]
             pts = np.column_stack(np.nonzero(np.isin(lab_, touch)))[:, ::-1].astype(np.int32)
             hull = np.zeros((H, W), np.uint8)
@@ -83,6 +119,9 @@ def build(base_png, parts: dict[str, str], out_dir, z: dict[str, str] | None = N
             near = np.zeros((H, W), np.uint8)
             cv2.circle(near, (int(piv[0]), int(piv[1])), int(an["height"] * 0.4), 1, -1)
             hole = (hull * m * near) > 0.5
+            # never fill far from the remaining silhouette: only a seam under the joint
+            dist = cv2.distanceTransform((1 - rest_m).astype(np.uint8), cv2.DIST_L2, 5)
+            hole &= dist < max(6, an["height"] * 0.045)
         rig["parts"].append({"id": name, "img": f"{name}.png", "x": x0, "y": y0,
                              "pivot": [round(piv[0], 1), round(piv[1], 1)],
                              "z": (z or {}).get(name, "front"), "fill_px": int(hole.sum())})
@@ -115,8 +154,27 @@ def fill_from(rgb: np.ndarray, known: np.ndarray, scales=(2, 5, 11, 25, 60)) -> 
         ok = (den > 1e-3) & ~filled
         out[ok] = num[ok] / den[ok][..., None]
         filled |= ok
+    if (~filled).any():                      # nothing known nearby: use the mean known colour, never black
+        out[~filled] = rgb[known].mean(axis=0) if known.any() else 0.5
     out[known] = rgb[known]
     return out
+
+
+def align_to(v: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Edit models often re-render the whole frame a few pixels off. Register the variant to the base
+    (ECC, affine, on a downscaled grey copy) so only the real change survives the diff."""
+    H, W = b.shape[:2]
+    s = 640 / max(H, W)
+    g = lambda x: cv2.GaussianBlur(cv2.cvtColor((cv2.resize(x[..., :3], None, fx=s, fy=s) * 255).astype(np.uint8),
+                                                cv2.COLOR_RGB2GRAY).astype(np.float32) / 255, (0, 0), 1.2)
+    warp = np.eye(2, 3, dtype=np.float32)
+    try:
+        _, warp = cv2.findTransformECC(g(b), g(v), warp, cv2.MOTION_AFFINE,
+                                       (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+    except cv2.error:
+        return v
+    warp[:, 2] /= s
+    return cv2.warpAffine(v, warp, (W, H), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 
 def overlay(base_png, variant_png, out_png, box=None, thr=0.07, grow=6):
@@ -126,8 +184,21 @@ def overlay(base_png, variant_png, out_png, box=None, thr=0.07, grow=6):
     v = load_rgba(variant_png)
     if v.shape[:2] != b.shape[:2]:
         v = cv2.resize(v, (b.shape[1], b.shape[0]), interpolation=cv2.INTER_AREA)
+    v = align_to(v, b)
     d = np.abs(v[..., :3] - b[..., :3]).max(axis=2) * (b[..., 3] > 0.5)
     d = cv2.GaussianBlur(d, (0, 0), 1.5)
+    if not box:
+        # find where the edit really happened: strong, compact changes (eyes, mouth), not texture shimmer
+        core = (cv2.GaussianBlur(d, (0, 0), 4) > 0.22).astype(np.uint8)
+        k, lab, st, _ = cv2.connectedComponentsWithStats(core, 8)
+        if k > 1:
+            big = st[1:, cv2.CC_STAT_AREA].max()
+            keep = [j for j in range(1, k) if st[j, cv2.CC_STAT_AREA] >= big * 0.2]
+            x0 = min(st[j, 0] for j in keep); y0 = min(st[j, 1] for j in keep)
+            x1 = max(st[j, 0] + st[j, 2] for j in keep); y1 = max(st[j, 1] + st[j, 3] for j in keep)
+            px, py = int((x1 - x0) * 0.25) + 12, int((y1 - y0) * 0.35) + 12
+            box = [max(0, x0 - px), max(0, y0 - py), min(d.shape[1], x1 + px), min(d.shape[0], y1 + py)]
+            print(f"auto box {box}")
     m = (d > thr).astype(np.uint8)
     if box:
         bx = np.zeros_like(m)

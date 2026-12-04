@@ -19,13 +19,15 @@
     "background_view": "Same handmade miniature set as in the reference image, {view}. Same materials, palette, props and lighting. No characters, no animals, no people, no text.",
     "prop": "Single handmade miniature prop: {subject}, made of {material}. Centred, whole object in frame with empty margin, plain flat medium grey seamless background (#8a8a8a), soft even light. {camera}. No text.",
     "fx": "Sprite sheet of small handmade effect elements: {subject}, made of {material}. {n} separate pieces in a strict grid of {rows} rows by {cols} columns, each centred in its own cell, nothing touching. Plain flat medium grey seamless background (#8a8a8a), even light, no text.",
-    "texture": "Extreme macro photograph filling the whole frame edge to edge: {subject}. Seamless, evenly lit, no objects, no text."
+    "texture": "Extreme macro photograph filling the whole frame edge to edge: {subject}. Seamless, evenly lit, no objects, no text.",
+    "set_variant": "Edit the reference image: {change}. Keep everything else exactly the same: same miniature set, same framing and camera, same props and materials, same overall lighting apart from what the change adds. No characters, no text."
   },
   "light": {
     "night": "cool moonlit blue ambient light only, no lamps or glowing windows, soft rim light, gentle haze",
     "night_lights": "cool moonlit blue ambient light with small warm amber practical lights glowing (lanterns, windows), soft rim light, gentle haze",
     "day": "soft overcast daylight through a window, warm bounce light, gentle shadows",
-    "golden": "low warm golden-hour sun from the side, long soft shadows, warm highlights and cool shadows"
+    "golden": "low warm golden-hour sun from the side, long soft shadows, warm highlights and cool shadows",
+    "studio": "bright soft studio light from above, clean gentle shadows"
   },
   "transition": {
     "kind": "blob_wipe",

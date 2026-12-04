@@ -8,7 +8,7 @@
 | edit | google/nano-banana-2.1/edit | anything with a reference: sheets, close-ups, variants, extra views | $0.042 1K · $0.061 2K · $0.135 4K (+ per extra reference) |
 | image_alt | fal-ai/nano-banana-2 | fallback | $0.08 / image |
 | edit_pro | fal-ai/nano-banana-pro/edit | fallback when 2.1 drifts on identity | $0.15 / image |
-| cutout | fal-ai/birefnet/v2 (Matting) | when the local key fails | ≈ $0.002 |
+| cutout | fal-ai/birefnet/v2 (Matting) | optional; local ISNet matting is the default and free | ≈ $0.002 |
 | segment | fal-ai/sam-3/image | rig part masks from text ("left ear") | $0.005 |
 | depth | fal-ai/image-preprocessors/depth-anything/v2 | optional depth map | ≈ $0.005 |
 
@@ -36,12 +36,15 @@ replace the placeholder with the returned URL. Submit the ready jobs together wi
 ```
 kukla.py ingest <film> <job id> <result url> [--more <extra mask urls>]
 ```
-Jobs whose references are other jobs' outputs become ready after the first wave is ingested.
+Jobs whose references are other jobs' outputs become ready after the first wave is ingested. References that are
+outputs of finished jobs are exported with their fal CDN URL, so they need no upload. SAM 3 can return no mask for a
+vague prompt ("scarf end"): name a visible, bounded part ("left ear", "tail", "right arm") and log the empty job.
 
 ## Prompt craft that matters for this pipeline
 
-- Puppet images on **flat medium grey (#8a8a8a)**: the local key keeps soft fibres and costs nothing. White or black
-  backgrounds swallow white wool or dark clay.
+- Puppet images on **flat medium grey (#8a8a8a)**: local matting separates every material cleanly from it. White or
+  black backgrounds swallow white wool or dark clay.
+- Background variants use `set_variant` (keeps the set, no characters); puppet variants use `variant`.
 - Sheets: "strict grid", "wide empty space between cells", "same scale", "feet on the same baseline" are in the
   templates; keep pose lists short (≤ 8) or the model merges cells.
 - Variants (blink, mouth): one change per variant, "keep everything else exactly the same". The overlay tool keeps only

@@ -112,7 +112,7 @@ export const Captions: React.FC = () => {
   const fs = st.size * Math.min(W, H) * (H > W ? 1.25 : 1);
   return (
     <div style={{position: 'absolute', left: W * 0.08, width: W * (scene.film.safe === 'reels' ? 0.76 : 0.84), top: y * H, transform: 'translateY(-100%)',
-      textAlign: 'center', fontFamily: `${st.font}, 'DejaVu Sans', sans-serif`, fontWeight: st.weight, fontSize: fs, lineHeight: 1.18,
+      textAlign: 'center', whiteSpace: 'pre-line', fontFamily: `${st.font}, 'DejaVu Sans', sans-serif`, fontWeight: st.weight, fontSize: fs, lineHeight: 1.18,
       color: st.color, WebkitTextStroke: `${fs * 0.09}px ${st.stroke}`, paintOrder: 'stroke fill', opacity: Math.min(fadeIn, fadeOut),
       textShadow: `0 ${fs * 0.06}px ${fs * 0.2}px rgba(0,0,0,0.35)`}}>
       {cur.text}
@@ -129,9 +129,9 @@ export const EndCard: React.FC = () => {
   const short = Math.min(W, H);
   return (
     <AbsoluteFill style={{background: ec.bg ?? '#f6f1e7', alignItems: 'center', justifyContent: 'center', opacity: Math.min(1, t / 0.35)}}>
-      {ec.logo && <Img src={src(film, ec.logo)} style={{width: short * 0.34, transform: `translateY(${(1 - k) * 20}px)`, opacity: k}} />}
+      {ec.logo && <Img src={src(film, ec.logo)} style={{width: short * (H > W ? 0.62 : 0.4), transform: `translateY(${(1 - k) * 20}px)`, opacity: k}} />}
       {ec.title && <div style={{marginTop: short * 0.04, fontFamily: "Montserrat, 'DejaVu Sans', sans-serif", fontWeight: 800, fontSize: short * 0.052, color: ec.color ?? '#1d2340'}}>{ec.title}</div>}
-      {ec.motto && <div style={{marginTop: short * 0.03, fontFamily: "Montserrat, 'DejaVu Sans', sans-serif", fontWeight: 600, fontSize: short * 0.036,
+      {ec.motto && <div style={{marginTop: short * 0.03, fontFamily: "Montserrat, 'DejaVu Sans', sans-serif", fontWeight: 600, fontSize: short * (H > W ? 0.039 : 0.034), maxWidth: W * 0.84, textAlign: 'center',
         color: ec.accent ?? '#2f5bd3', opacity: ease('out', (t - 0.35) / 0.6), letterSpacing: 0.5}}>{ec.motto}</div>}
     </AbsoluteFill>
   );

@@ -36,6 +36,8 @@ export const Actor: React.FC<{l: ActorLayer | PropLayer; t: number; step: number
   const y = keyed(l.track, 'y', t, l.y) * H;
   const h = keyed(l.track, 'h', t, l.h) * H;
   const rot = keyed(l.track, 'rot', t, l.rot ?? 0);
+  const popX = keyed(l.track, 'sx', t, 1);   // extra scale channels: pop-ups, squash on landings
+  const popY = keyed(l.track, 'sy', t, 1);
   const isActor = l.kind === 'actor';
   const al = l as ActorLayer;
   const flip = isActor && al.flip ? -1 : 1;
@@ -85,8 +87,9 @@ export const Actor: React.FC<{l: ActorLayer | PropLayer; t: number; step: number
       <>
         {ra.parts.filter((p) => p.z === 'back').map(part)}
         <Img src={src(film, `${ra.dir}/${ra.base}`)} style={{position: 'absolute', left: 0, top: 0}} />
-        {ovs}
         {ra.parts.filter((p) => p.z !== 'back').map(part)}
+        {/* swap overlays (blink, mouth) sit on top: a part's fibre rim may carry a few pixels of the face */}
+        {ovs}
       </>
     );
   } else if (a.type === 'image') {
@@ -99,7 +102,7 @@ export const Actor: React.FC<{l: ActorLayer | PropLayer; t: number; step: number
 
   const sh = scene.shadow ?? {kind: 'contact', strength: 0.45, width: 0.75};
   const shadowOn = (l as ActorLayer).shadow !== false;
-  const shW = h * 0.55 * (sh.width ?? 0.75);
+  const shW = h * 0.55 * (sh.width ?? 0.75) * Math.max(0.2, popY);
   const light = isActor ? al.light : undefined;
   const filter = [
     light?.brightness ? `brightness(${light.brightness})` : '',
@@ -115,7 +118,7 @@ export const Actor: React.FC<{l: ActorLayer | PropLayer; t: number; step: number
           background: `radial-gradient(closest-side, rgba(10,12,25,${sh.strength}), rgba(10,12,25,0))`, filter: `blur(${h * 0.008}px)`}} />
       )}
       <div style={{position: 'absolute', left: x - ax + bx, top: y - ay + by, width: boxW, height: boxH,
-        transformOrigin: `${ax}px ${ay}px`, transform: `scale(${scale * sx * flip}, ${scale * sy}) rotate(${rot + swayDeg}deg)`,
+        transformOrigin: `${ax}px ${ay}px`, transform: `scale(${scale * sx * popX * flip}, ${scale * sy * popY}) rotate(${rot + swayDeg}deg)`,
         filter: filter || undefined}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: boxW, height: boxH, transformOrigin: `${ax}px ${ay}px`}}>{inner}</div>
       </div>

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "char_bunny",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single small white bunny puppet with long upright ears with pale pink inner felt, round chubby body, rosy cheeks, tiny black bead eyes, wearing a chunky knitted red scarf, holding a small glowing orange paper lantern in its right paw, made of handmade needle-felted wool, densely felted with visible individual wool fibres and a soft fuzzy halo along every edge, slightly irregular hand-shaped forms, tiny felting-needle dimples, matte wool texture, no plastic shine. Full body, standing upright, front three-quarter view, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_bunny.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "char_squirrel",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single small chubby brown squirrel puppet with a big fluffy curled tail, cream belly, tiny black bead eyes, rosy cheeks, small rounded ears, made of handmade needle-felted wool, densely felted with visible individual wool fibres and a soft fuzzy halo along every edge, slightly irregular hand-shaped forms, tiny felting-needle dimples, matte wool texture, no plastic shine. Full body, standing upright, front three-quarter view, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_squirrel.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "sheet_bunny",
+    "kind": "sheet",
+    "model": "edit",
+    "prompt": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: the white bunny puppet with the red knitted scarf and the small orange paper lantern. Same materials, colours, proportions and size in every pose. 6 poses arranged in a strict grid of 2 rows by 3 columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: (1) standing neutral holding the lantern; (2) walking, left foot forward, leaning slightly into the wind; (3) walking, right foot forward, leaning slightly into the wind; (4) shivering, ears folded down, hunched, hugging the scarf; (5) kneeling forward, holding the lantern out with both paws, gentle smile; (6) standing happy, eyes closed in a smile, lantern held up high. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
+    "refs": [
+      "raw/char_bunny.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/sheet_bunny.png",
+    "meta": {
+      "rows": 2,
+      "cols": 3,
+      "n": 6,
+      "neutral": 0,
+      "poses": [
+        "standing neutral holding the lantern",
+        "walking, left foot forward, leaning slightly into the wind",
+        "walking, right foot forward, leaning slightly into the wind",
+        "shivering, ears folded down, hunched, hugging the scarf",
+        "kneeling forward, holding the lantern out with both paws, gentle smile",
+        "standing happy, eyes closed in a smile, lantern held up high"
+      ]
+    },
+    "status": "recipe",
+    "cost": 0.0613
+  },
+  {
+    "id": "sheet_squirrel",
+    "kind": "sheet",
+    "model": "edit",
+    "prompt": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: the brown squirrel puppet. Same materials, colours, proportions and size in every pose. 4 poses arranged in a strict grid of 2 rows by 2 columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: (1) sitting curled up shivering, tail wrapped around itself, sad; (2) sitting up, looking up surprised, ears perked; (3) sitting, big happy smile, waving one paw; (4) sitting, eyes closed in a happy smile, hugging its own tail. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
+    "refs": [
+      "raw/char_squirrel.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/sheet_squirrel.png",
+    "meta": {
+      "rows": 2,
+      "cols": 2,
+      "n": 4,
+      "neutral": 0,
+      "poses": [
+        "sitting curled up shivering, tail wrapped around itself, sad",
+        "sitting up, looking up surprised, ears perked",
+        "sitting, big happy smile, waving one paw",
+        "sitting, eyes closed in a happy smile, hugging its own tail"
+      ]
+    },
+    "status": "recipe",
+    "cost": 0.0613
+  },
+  {
+    "id": "blink_bunny",
+    "kind": "variant",
+    "model": "edit",
+    "prompt": "Edit the reference image: the bunny's eyes are gently closed (curved closed-eye lines), nothing else changes. Keep everything else exactly the same: same puppet, same pose, same framing, same position, same scale, same lighting, same plain grey background.",
+    "refs": [
+      "raw/char_bunny.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png"
+    },
+    "out": "raw/blink_bunny.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0613
+  },
+  {
+    "id": "bg_field",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a wide open snowy meadow at night with a few weathered wooden fence posts capped with snow and distant snowy pine trees under a deep blue night sky. Every element made of handmade needle-felted wool, densely felted with visible individual wool fibres and a soft fuzzy halo along every edge, slightly irregular hand-shaped forms, tiny felting-needle dimples, matte wool texture, no plastic shine. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Cool moonlit blue ambient light only, no lamps or glowing windows, soft rim light, gentle haze. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting, cinematic composition, 9:16 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "9:16"
+    },
+    "out": "raw/bg_field.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_tree",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a thick old felted tree trunk on the right with a round hollow at ground level, the hollow is dark and cold, snowy ground, small snowy pine trees and a deep blue night sky behind. Every element made of handmade needle-felted wool, densely felted with visible individual wool fibres and a soft fuzzy halo along every edge, slightly irregular hand-shaped forms, tiny felting-needle dimples, matte wool texture, no plastic shine. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Cool moonlit blue ambient light only, no lamps or glowing windows, soft rim light, gentle haze. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting, cinematic composition, 9:16 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "9:16"
+    },
+    "out": "raw/bg_tree.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_tree_warm",
+    "kind": "set_variant",
+    "model": "edit",
+    "prompt": "Edit the reference image: the round hollow at the base of the tree trunk now glows with warm golden light from inside, casting a soft warm glow on the snow in front of it. Keep everything else exactly the same: same miniature set, same framing and camera, same props and materials, same overall lighting apart from what the change adds. No characters, no text.",
+    "refs": [
+      "raw/bg_tree.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "9:16"
+    },
+    "out": "raw/bg_tree_warm.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0613
+  },
+  {
+    "id": "tex_wool",
+    "kind": "texture",
+    "model": "image",
+    "prompt": "Extreme macro photograph filling the whole frame edge to edge: loose fluffy white carded wool roving, soft fibrous clouds of raw wool, cool soft light. Seamless, evenly lit, no objects, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "9:16"
+    },
+    "out": "raw/tex_wool.png",
+    "meta": {},
+    "status": "recipe",
+    "cost": 0.0593
+  },
+  {
+    "id": "seg_bunny_ear_l",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_bunny.png"
+    ],
+    "params": {
+      "prompt": "left ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_bunny_ear_l.png",
+    "meta": {
+      "text": "left ear"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_bunny_ear_r",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_bunny.png"
+    ],
+    "params": {
+      "prompt": "right ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_bunny_ear_r.png",
+    "meta": {
+      "text": "right ear"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_bunny_scarf",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_bunny.png"
+    ],
+    "params": {
+      "prompt": "scarf end hanging down",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_bunny_scarf.png",
+    "meta": {
+      "text": "scarf end hanging down",
+      "note": "SAM returned no mask"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_squirrel_tail",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_squirrel.png"
+    ],
+    "params": {
+      "prompt": "fluffy tail",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_squirrel_tail.png",
+    "meta": {
+      "text": "fluffy tail"
+    },
+    "status": "recipe",
+    "cost": 0.005
+  }
+]

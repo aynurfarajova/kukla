@@ -1,14 +1,14 @@
 ---
 name: kukla
-description: Make a short stop-motion puppet film (felt, papercraft, clay) from one line - fal.ai draws the puppets and sets, code moves them in Remotion, with a cost estimate and the user's OK before any credit is spent. Use when the user asks for a stop-motion, felt, papercraft or claymation short, reel or animated story, or says "kukla ilə" / "make … with kukla".
+description: Make a short stop-motion puppet film (felt, papercraft, patchwork, clay) from one line - fal.ai draws the puppets and sets, code moves them in Remotion, with a cost estimate and the user's OK before any credit is spent. Use when the user asks for a stop-motion, felt, papercraft or claymation short, reel or animated story, or says "kukla ilə" / "make … with kukla".
 ---
 
 # kukla: stop-motion films, images from fal.ai, motion in code
 
 **Images make it look right; code makes it move.** A style pack fixes the look (material, camera, light, prompt templates).
 fal.ai generates a few key images: character sheet, replacement pose sheets, backgrounds, a material texture.
-Python cuts them out, slices sheets into foot-anchored cells and builds **hybrid rigs** (ears, arms, tail as separate
-parts with pivots, blink overlays). Remotion renders `scene.json` on twos with camera moves, parallax, sprites,
+Python cuts them out locally (ISNet matting, free), slices sheets into foot-anchored cells and builds **hybrid rigs**
+(ears, arms, tail as separate parts with automatic pivots, blink overlays registered to the base image). Remotion renders `scene.json` on twos with camera moves, parallax, sprites,
 glows, material wipes, grain, captions and an end card. Fewer images than pure replacement animation, so a film is cheap.
 
 `$K` below = `python3 <this skill>/scripts/kukla.py`. Every command has `-h`.
@@ -47,12 +47,13 @@ If the user said how to proceed (or is away), take the defaults, state them at t
 
 | Step | Do | Read |
 |---|---|---|
+| 0 | First time only: `$K setup` (render engine + matting model). Check `$K styles`. Worked films with every prompt: `examples/` in the repo | |
 | 1 | `$K init <film> --style <id> --size <s> --dur <sec> --lang <l> --budget <usd>` | |
 | 2 | Director's plan in `<film>/plan.md`: logline, beats with seconds, shot list (place, view, size, action), asset list. Plan the **minimum** images: 1 character, 1 rig base (often the character itself), 1-2 pose sheets, 1-3 backgrounds, 1 texture | directing.md |
 | 3 | Queue the character (and main background) only: `$K prompt <film> char --kind character --subject "..."` | |
 | 4 | `$K cost` → show → **wait for OK** → generate (§3). Look at the character; if wrong, fix the slot text and requeue it (new estimate) | fal.md |
 | 5 | Queue the rest with `--refs raw/char.png`: sheets (`--kind sheet --poses "a|b|c|d"`), variant for blink (`--kind variant --change "eyes gently closed"`), backgrounds, texture. Segmentation for rig parts: `$K tool <film> seg_ear_l --model segment --src raw/char.png --text "left ear"`. `$K cost` → show → OK → generate | fal.md |
-| 6 | Process: `$K cutout`, `$K slice` (look at `out/slice_*.jpg`), `$K rig` (parts from masks), `$K overlay` (blink), `$K bg`, `$K prop`; then `$K catalog` | rig.md |
+| 6 | Process: `$K slice` (look at `out/slice_*.jpg`), `$K rig` (parts from masks), `$K overlay` (blink; auto-aligned, auto region), `$K bg`, `$K prop`, `$K slice --grid` for fx sprites; then **always** `$K catalog` again after any re-processing, or scene.json keeps the old asset data | rig.md |
 | 7 | Write `scene.json` shots (layers, tracks, rig motion, overlays, sprites, glows, camera, transitions, captions, end card) | scene-spec.md |
 | 8 | `$K lint` until clean → `$K render <film> --still <t>` at key moments, look → `$K render --preview` → `$K review` (contact, cuts, safe zone, motion stats) → fix → again | quality.md |
 | 9 | Sound: put music/sfx paths in `scene.json` `audio` → `$K sound <film>` → numbers in the report | |
@@ -76,7 +77,10 @@ If the user said how to proceed (or is away), take the defaults, state them at t
 - A new beat every 1-1.5 s (look, blink, ear flick, step, prop moves). No hold over ~2 s without a local motion.
 - Pose to pose with `"ease": "settle"` for overshoot and settle; anticipation before big moves (small opposite key).
 - Hero big: ≥ 30% of the short side in wides, ≥ 45% in mediums. Feet always on the ground point; contact shadow on.
-- Effects (snow, sparkles, dust) as sprites from a generated fx sheet; dots only for distant snow.
+- Effects (snow, sparkles, dust, birds) as sprites from a generated fx sheet (`cycle_fps` flaps wings); dots only for distant snow.
+- Light that moves with a puppet (a lantern) is a `glow` layer with a `track`; a light that sits on the set uses the set's `depth`.
+- Papercraft pop-ups: animate the `sy` track channel from 0.02 to 1 with `"ease": "settle"`.
+- Switch a puppet between its rig and its pose cells inside one shot with two actor layers and `show: [t0, t1]`.
 - Material wipe (`blob_wipe`) with the style's generated texture between places; cuts within a place; dissolve for time.
 
 ## 5. Delivery
@@ -85,3 +89,5 @@ Final message in the user's language: what the film is (title, logline, style, l
 regenerated, **total fal spend** from the ledger; checks (lint, contact sheet, cuts, safe zone, longest still, loudness,
 "listening: not listened by the agent"); what you are least happy with; where the files are. For NeuroPuls posts also
 write a short post text (LinkedIn / Instagram) without asking.
+Never put spend before consent: a job that fails or comes back empty is reported, logged in the ledger, and only redone
+after a new estimate and OK.

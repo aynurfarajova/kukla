@@ -14,7 +14,7 @@ Coordinates are fractions of the frame: `x` 0 = left, 1 = right; `y` 0 = top, 1 
   "grade": {"tint": "#1b2a52", "tint_amount": 0.06, "vignette": 0.32, "grain": 0.035, "bloom": 0},
   "shadow": {"kind": "contact", "strength": 0.45, "width": 0.75},     // or "drop" with offset/blur (paper)
   "shots": [ /* see below */ ],
-  "captions": [{"t0": 0.4, "t1": 2.8, "text": "…"}],                 // film time, not shot time
+  "captions": [{"t0": 0.4, "t1": 2.8, "text": "…\n…", "y": 0.21}],   // film time; "\n" breaks the line; y = bottom of the text
   "caption_style": {"font": "Montserrat", "weight": 800, "size": 0.045, "color": "#fff8ee", "stroke": "#1b2238"},
   "end_card": {"logo": "assets/brand/logo.png", "title": "", "motto": "Beyond automation, into transformation",
                "dur": 2.5, "bg": "#f6f1e7", "color": "#1d2340", "accent": "#2f5bd3"},
@@ -46,7 +46,8 @@ An incoming transition overlaps the end of the previous shot by its `dur`. `blob
  "x": 0.42, "y": 0.9,                      // the FOOT point on the ground
  "h": 0.5,                                 // neutral height as a fraction of frame height
  "depth": 0.6, "flip": false,
- "track": [{"t": 2.6, "x": 0.42}, {"t": 3.6, "x": 0.5, "ease": "inOut"}],   // any of x, y, h, rot
+ "track": [{"t": 2.6, "x": 0.42}, {"t": 3.6, "x": 0.5, "ease": "inOut"}],   // any of x, y, h, rot, sx, sy (extra scale: pop-ups, squash)
+ "show": [0, 2.8],                         // optional: layer visible only in this shot-time window
  "cells": [{"t": 0, "cell": 0}, {"t": 1.4, "cell": 3}],                      // replacement swaps (cells assets)
  "cycle": {"cells": [0, 1, 2, 3], "fps": 12, "from": 2.0, "to": 4.0},        // walk/run/shiver loop
  "rig": {"ear_l": {"wave": [4, 0.35, 0]},                                    // [amp°, Hz, phase 0-1]
@@ -62,11 +63,13 @@ Rig angles are degrees, positive = clockwise. Keys and waves add up.
 **prop** `{"kind":"prop","asset":"lantern","x":0.55,"y":0.9,"h":0.08,"track":[…]}`: bottom-centre anchored image.
 
 **sprites** `{"kind":"sprites","asset":"snowflakes","count":80,"motion":"fall","speed":0.09,"size":[0.006,0.02],"depth":0.9,"wind":0.02,"seed":2}`
+Extra keys: `cycle_fps` (step through the sheet's cells: flapping birds, fluttering leaves), `dir` (1 or -1 for drift),
+`band` ([y0, y1] vertical band to spawn in), `opacity`.
 `motion`: fall, float (dust, sparks rising), drift (sideways). Without `asset` the engine draws soft dots (distant snow only).
 Bigger pieces move faster and blur: they read as near the lens.
 
 **glow** `{"kind":"glow","x":0.79,"y":0.51,"r":0.09,"color":"#ffb35c","flicker":0.25,"depth":0}`: additive light for
-lanterns, windows, fire. Give it the same `depth` as the layer it sits on, or it slides off during camera moves.
+lanterns, windows, fire. A `track` (x, y, strength) moves it with a puppet's lantern. Give it the same `depth` as the layer it sits on, or it slides off during camera moves.
 
 ## Assets (written by the tools)
 

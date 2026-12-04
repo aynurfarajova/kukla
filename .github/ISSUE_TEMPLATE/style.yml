@@ -1,0 +1,11 @@
+name: New style pack
+description: Propose a material style (knitted, origami, wood, glass ...)
+labels: [style]
+body:
+  - type: textarea
+    id: look
+    attributes:
+      label: The look
+      description: Material, camera, light and how puppets should move. Link reference images you own or that are freely licensed.
+    validations:
+      required: true

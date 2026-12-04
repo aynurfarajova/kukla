@@ -1,0 +1,12 @@
+{
+  "name": "kukla_patchwork",
+  "style": "patchwork",
+  "size": "feed",
+  "aspect": "4:5",
+  "width": 1080,
+  "height": 1350,
+  "duration": 2.5,
+  "lang": "az",
+  "budget_usd": 0.25,
+  "kukla": "0.1.0"
+}
