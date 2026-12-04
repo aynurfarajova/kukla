@@ -81,6 +81,10 @@ If the user said how to proceed (or is away), take the defaults, state them at t
 - Light that moves with a puppet (a lantern) is a `glow` layer with a `track`; a light that sits on the set uses the set's `depth`.
 - Papercraft pop-ups: animate the `sy` track channel from 0.02 to 1 with `"ease": "settle"`.
 - Switch a puppet between its rig and its pose cells inside one shot with two actor layers and `show: [t0, t1]`.
+- Re-cut, re-frame or combine finished films without new images: copy their assets into one film, prefix asset ids,
+  stack the shots; change the aspect with `focus` on sets and remapped `y`/`h` (see scene-spec.md). Zero fal cost.
+- A message card is a `bg` colour + `text` layer (words pop in at reading pace) + the puppets waving; never draw text
+  with the image model.
 - Material wipe (`blob_wipe`) with the style's generated texture between places; cuts within a place; dissolve for time.
 
 ## 5. Delivery

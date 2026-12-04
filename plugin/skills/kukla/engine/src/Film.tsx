@@ -1,5 +1,5 @@
-import React from 'react';
-import {AbsoluteFill, Html5Audio, Sequence, useVideoConfig} from 'remotion';
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, Html5Audio, Sequence, continueRender, delayRender, useVideoConfig} from 'remotion';
 import {Provider, src} from './ctx';
 import {timeline} from './lib';
 import type {Scene} from './types';
@@ -8,8 +8,20 @@ import {BlobWipe, Captions, Dissolve, EndCard, GradeLayer} from './components/Ov
 
 export type FilmProps = {film: string; scene?: Scene};
 
+/** Load the film's own fonts (scene.fonts) before the first frame is captured. */
+const useFonts = (film: string, scene?: Scene) => {
+  const [handle] = useState(() => (scene?.fonts?.length ? delayRender('fonts') : null));
+  useEffect(() => {
+    if (!scene?.fonts?.length || handle === null) return;
+    Promise.all(scene.fonts.map((f) => new FontFace(f.family, `url(${src(film, f.src)})`, {weight: String(f.weight ?? 700)}).load()
+      .then((ff) => (document.fonts as unknown as {add: (x: FontFace) => void}).add(ff))))
+      .then(() => continueRender(handle)).catch((e) => { console.error(e); continueRender(handle); });
+  }, [film, scene, handle]);
+};
+
 export const Film: React.FC<FilmProps> = ({film, scene}) => {
   const {fps, width, height} = useVideoConfig();
+  useFonts(film, scene);
   if (!scene) return <AbsoluteFill style={{background: '#000'}} />;
   const tl = timeline(scene);
   const on = scene.film.on ?? 2;

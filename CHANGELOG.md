@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-05)
+
+- `text` layer: hand-lettered message cards, words pop in at reading pace, highlighted words in an accent colour.
+- Film fonts (`scene.fonts`) load before the first frame; ships Comic Relief AZ (Comic-Sans-like, with ə / Ə, OFL).
+- `bg` layers: `focus` for vertical crop (re-frame 9:16 films to 4:5 from the same images) and plain `color` cards.
+- Example: a 28 s promo cut from the three example films with music and a message card, made without any new image.
+
 ## 0.1.0 (2026-12-05)
 
 First public release.

@@ -4,6 +4,7 @@ import {src, useScene} from '../ctx';
 import {ease, keyed, noise1, rnd, stepped} from '../lib';
 import type {BgLayer, Cam, GlowLayer, Layer, Shot as ShotT, SpritesAsset, SpritesLayer} from '../types';
 import {Actor} from './Actor';
+import {TextView} from './Text';
 
 const parallax = (depth: number | undefined) => 0.82 + 0.36 * (depth ?? 0.5);   // far layers move less
 
@@ -17,9 +18,12 @@ const camAt = (s: ShotT, t: number): Cam => {
 const Bg: React.FC<{l: BgLayer}> = ({l}) => {
   const {scene, film, W, H} = useScene();
   const a = scene.assets[l.asset];
-  if (a.type !== 'image') return null;
+  if (!a && l.color) return <div style={{position: 'absolute', inset: -W * 0.05, background: l.color}} />;
+  if (!a || a.type !== 'image') return null;
   const o = l.overscan ?? 1.08;
-  return <Img src={src(film, a.src)} style={{position: 'absolute', left: (W - W * o) / 2, top: (H - H * o) / 2, width: W * o, height: H * o, objectFit: l.fit ?? 'cover'}} />;
+  // focus: vertical crop position when the set image is taller than the frame (0 = top, 1 = bottom)
+  return <Img src={src(film, a.src)} style={{position: 'absolute', left: (W - W * o) / 2, top: (H - H * o) / 2, width: W * o, height: H * o, objectFit: l.fit ?? 'cover',
+    objectPosition: `50% ${(l.focus ?? 0.5) * 100}%`}} />;
 };
 
 const Sprites: React.FC<{l: SpritesLayer; t: number; seed: string}> = ({l, t, seed}) => {
@@ -103,6 +107,7 @@ export const ShotView: React.FC<{shot: ShotT; index: number}> = ({shot, index}) 
           case 'prop': return wrap(l, i, <Actor l={l} t={t} step={step} seed={seed} />);
           case 'sprites': return wrap(l, i, <Sprites l={l} t={t} seed={seed} />);
           case 'glow': return wrap(l, i, <Glow l={l} t={t} />);
+          case 'text': return <AbsoluteFill key={i}><TextView l={l} t={t} /></AbsoluteFill>;
           default: return null;
         }
       })}

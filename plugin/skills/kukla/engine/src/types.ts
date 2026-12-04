@@ -27,7 +27,7 @@ export type ActorLayer = {
   extra?: boolean;
   show?: [number, number];
 };
-export type BgLayer = {kind: 'bg'; asset: string; depth?: number; overscan?: number; fit?: 'cover' | 'contain'; show?: [number, number]; fade?: number};
+export type BgLayer = {kind: 'bg'; asset: string; depth?: number; overscan?: number; fit?: 'cover' | 'contain'; show?: [number, number]; fade?: number; focus?: number; color?: string};
 export type PropLayer = {kind: 'prop'; asset: string; x: number; y: number; h: number; depth?: number; track?: Key[]; shadow?: boolean; rot?: number};
 export type SpritesLayer = {
   kind: 'sprites'; asset?: string; count: number; motion: 'fall' | 'float' | 'drift'; speed: number;
@@ -35,7 +35,9 @@ export type SpritesLayer = {
   cycle_fps?: number; dir?: 1 | -1; band?: [number, number]; show?: [number, number];
 };
 export type GlowLayer = {kind: 'glow'; x: number; y: number; r: number; color: string; flicker?: number; depth?: number; strength?: number; track?: Key[]; show?: [number, number]};
-export type Layer = ActorLayer | BgLayer | PropLayer | SpritesLayer | GlowLayer;
+export type TextLine = {text: string; t: number; color?: string; size?: number; highlight?: string[]; accent?: string};
+export type TextLayer = {kind: 'text'; lines: TextLine[]; x?: number; y: number; font?: string; align?: 'center' | 'left'; wps?: number; width?: number; color?: string; lineGap?: number; depth?: number; show?: [number, number]};
+export type Layer = ActorLayer | BgLayer | PropLayer | SpritesLayer | GlowLayer | TextLayer;
 
 export type Cam = {x: number; y: number; zoom: number; rot?: number};
 export type Transition = {kind: 'cut' | 'dissolve' | 'blob_wipe'; dur?: number; asset?: string; from?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r'};
@@ -54,4 +56,5 @@ export type Scene = {
   end_card?: {logo?: string; motto?: string; title?: string; dur: number; bg?: string; color?: string; accent?: string};
   audio?: {mix?: string};
   loop?: boolean;
+  fonts?: {family: string; src: string; weight?: number}[];
 };

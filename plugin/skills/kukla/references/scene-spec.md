@@ -38,7 +38,18 @@ An incoming transition overlaps the end of the previous shot by its `dur`. `blob
 
 ## Layers
 
-**bg** `{"kind":"bg","asset":"forest","depth":0,"overscan":1.08}`: full-frame image. `depth` 0 = far (moves least).
+**bg** `{"kind":"bg","asset":"forest","depth":0,"overscan":1.08,"focus":0.62}`: full-frame image. `depth` 0 = far (moves least).
+`focus` picks the vertical crop when the set is taller than the frame (re-framing a 9:16 film to 4:5 from the same
+images: keep pixel sizes, shift every `y` and scale every `h`). A plain card: `{"kind":"bg","color":"#f6f1e7"}`.
+
+**text** hand-lettered message, words pop in one by one:
+```jsonc
+{"kind": "text", "y": 0.1, "font": "Comic Relief AZ", "wps": 4.2,          // words per second (reading pace)
+ "lines": [{"text": "1$-dan da az xərcləyərək", "t": 1.3, "size": 0.075,  // size: fraction of the short side
+            "highlight": ["1$-dan", "az"], "accent": "#e07a2f"}]}
+```
+Fonts the film uses go in `"fonts": [{"family", "src", "weight"}]` at the top level; they load before the first frame.
+The skill ships `fonts/ComicReliefAZ-Bold.ttf` (Comic-Sans-like, with ə).
 
 **actor**
 ```jsonc
