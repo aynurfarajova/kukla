@@ -193,5 +193,38 @@
     },
     "status": "done",
     "cost": 0.0613
+  },
+  {
+    "id": "sheet_fox_walk2",
+    "kind": "sheet",
+    "model": "edit",
+    "prompt": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: the paper fox puppet walking, strict side view facing right, the whole body and the raised tail inside every cell, the tail held the same way in every pose. Same materials, colours, proportions and size in every pose. 8 poses arranged in a strict grid of 2 rows by 4 columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: (1) contact: right front paw stretched far forward, left hind paw stretched far back, body level; (2) down: body lowest, legs bent under the weight; (3) passing: legs gathered under the body, one paw lifted; (4) up: body highest, left front paw lifting off the ground; (5) contact: left front paw stretched far forward, right hind paw stretched far back, body level; (6) down: body lowest, legs bent under the weight; (7) passing: legs gathered under the body, the other paw lifted; (8) up: body highest, right front paw lifting off the ground. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/sheet_fox_walk2.png",
+    "meta": {
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "neutral": 0,
+      "poses": [
+        "contact: right front paw stretched far forward, left hind paw stretched far back, body level",
+        "down: body lowest, legs bent under the weight",
+        "passing: legs gathered under the body, one paw lifted",
+        "up: body highest, left front paw lifting off the ground",
+        "contact: left front paw stretched far forward, right hind paw stretched far back, body level",
+        "down: body lowest, legs bent under the weight",
+        "passing: legs gathered under the body, the other paw lifted",
+        "up: body highest, right front paw lifting off the ground"
+      ]
+    },
+    "status": "done",
+    "cost": 0.0613
   }
 ]

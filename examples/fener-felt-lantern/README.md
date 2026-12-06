@@ -18,3 +18,5 @@ cp examples/fener-felt-lantern/jobs.json films/fener-felt-lantern/jobs/jobs.json
 $K cost films/fener-felt-lantern                                        # approve, then gen / ingest
 ```
 Images differ on every generation, so positions in `scene.json` may need small adjustments.
+
+`scene_4x5.json` is the same film re-framed to 4:5 for LinkedIn from the same images (`focus` on the sets, remapped `y`/`h`): no new image, $0.00.

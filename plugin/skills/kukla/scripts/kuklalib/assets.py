@@ -149,6 +149,11 @@ def matte(rgba: np.ndarray, method: str = "auto"):
             im = Image.fromarray((rgba[..., :3] * 255).astype(np.uint8), "RGB")
             a = np.asarray(remove(im, session=_rembg(), only_mask=True)).astype(np.float32) / 255
             a = keep_main(a, thr=0.4)
+            # ISNet can miss dark, low-contrast parts (a charcoal clay body on grey). If the colour key finds a much
+            # bigger subject, take the union so the puppet is never cut in half.
+            ko, kq = key_flat(rgba)
+            if kq > 0.5 and (a > 0.5).sum() < 0.6 * (ko[..., 3] > 0.5).sum():
+                a = keep_main(np.maximum(a, ko[..., 3]), thr=0.4)
             lab = cv2.cvtColor((rgba[..., :3] * 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
             bg_lab, _ = _bg_surface(lab)
             bg_rgb = cv2.cvtColor(np.clip(bg_lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32) / 255

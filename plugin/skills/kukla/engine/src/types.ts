@@ -10,7 +10,7 @@ export type RigAsset = {
 };
 export type ImageAsset = {type: 'image'; src: string; depth?: string};
 export type SpritesAsset = {type: 'sprites'; dir: string; cells: string[]};
-export type TurntableAsset = {type: 'turntable'; dir: string; views: {img: string; mirror?: boolean}[]; dips: number[]; size: [number, number]; anchor: [number, number]; ref_h: number; mode?: string};
+export type TurntableAsset = {type: 'turntable'; dir: string; views: {img: string; mirror?: boolean}[]; size: [number, number]; anchor: [number, number]; ref_h: number; mode?: string};
 export type Asset = CellsAsset | RigAsset | ImageAsset | SpritesAsset | TurntableAsset;
 
 export type RigMotion = {wave?: [number, number, number]; keys?: {t: number; a: number; ease?: Ease}[]};

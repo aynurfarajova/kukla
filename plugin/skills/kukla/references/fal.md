@@ -45,8 +45,10 @@ vague prompt ("scarf end"): name a visible, bounded part ("left ear", "tail", "r
 - Puppet images on **flat medium grey (#8a8a8a)**: local matting separates every material cleanly from it. White or
   black backgrounds swallow white wool or dark clay.
 - Background variants use `set_variant` (keeps the set, no characters); puppet variants use `variant`.
-- Back views for a turntable use `back` (1K is enough for a line-up): same height and framing, no face. For a 3/4 character ask for the back 3/4 on the opposite side, so the four views (front, mirrored front, back, mirrored back) follow each other like a real turn.
-- For turntable characters, ask the character itself for a straight front (`--view "straight-on front view facing the camera, symmetrical"`).
+- Turntables: one `turnaround` job per character (8 views, 2x4, 2K, $0.06) gives a real turn; a `back` view (1K) is
+  only for a quick front/back flip. Check every sheet: the model often repeats one profile or reverses the order, then set
+  `--order` (mirror a view with `m` to fill the missing side).
+- For line-up characters, ask the character itself for a straight front (`--view "straight-on front view facing the camera, symmetrical"`).
 - A set that shows studio stands or a table edge: regenerate with "the miniature world fills the whole frame edge to edge; no studio, no table, no stands" (`--extra`), or crop with `overscan`.
 - Sheets: "strict grid", "wide empty space between cells", "same scale", "feet on the same baseline" are in the
   templates; keep pose lists short (≤ 8) or the model merges cells.

@@ -9,7 +9,7 @@ Coordinates are fractions of the frame: `x` 0 = left, 1 = right; `y` 0 = top, 1 
            "safe": "reels",          // keeps captions/actors clear of TikTok/Reels UI; "none" for YouTube/LinkedIn
            "camera_on": 2,           // 1 = smooth camera over stepped puppets
            "boil_px": 0.5,           // per-drawing hand jitter (0 = none). From the style
-           "breathe": 0.012},        // default idle squash for actors. From the style
+           "breathe": 0},             // idle scale for actors; keep 0 for puppets (no stretching)
   "assets": { /* filled by `kukla.py catalog` */ },
   "grade": {"tint": "#1b2a52", "tint_amount": 0.06, "vignette": 0.32, "grain": 0.035, "bloom": 0},
   "shadow": {"kind": "contact", "strength": 0.45, "width": 0.75},     // or "drop" with offset/blur (paper)
@@ -57,14 +57,14 @@ The skill ships `fonts/ComicReliefAZ-Bold.ttf` (Comic-Sans-like, with ə).
  "x": 0.42, "y": 0.9,                      // the FOOT point on the ground
  "h": 0.5,                                 // neutral height as a fraction of frame height
  "depth": 0.6, "flip": false,
- "track": [{"t": 2.6, "x": 0.42}, {"t": 3.6, "x": 0.5, "ease": "inOut"}],   // any of x, y, h, rot, sx, sy (extra scale: pop-ups, squash)
+ "track": [{"t": 2.6, "x": 0.42}, {"t": 3.6, "x": 0.5, "ease": "inOut"}],   // any of x, y, h, rot (sx/sy exist but stretch the puppet: avoid)
  "show": [0, 2.8],                         // optional: layer visible only in this shot-time window
  "cells": [{"t": 0, "cell": 0}, {"t": 1.4, "cell": 3}],                      // replacement swaps (cells assets)
  "cycle": {"cells": [0, 1, 2, 3], "fps": 12, "from": 2.0, "to": 4.0},        // walk/run/shiver loop
  "rig": {"ear_l": {"wave": [4, 0.35, 0]},                                    // [amp°, Hz, phase 0-1]
          "arm_r": {"keys": [{"t": 0.6, "a": 0}, {"t": 1.0, "a": -40, "ease": "settle"}, {"t": 2.2, "a": 0}]}},
  "overlays": {"blink": {"times": [0.4, 2.7], "dur": 0.13}},
- "idle": {"breathe": 0.012, "sway": 0},
+ "idle": {"sway": 0},                       // a tiny sway is fine; breathing scale stretches the puppet
  "shadow": true,
  "light": {"brightness": 0.95, "warm": 0.2, "rim": "#ffcf8a"}}
 ```
@@ -83,10 +83,11 @@ Bigger pieces move faster and blur: they read as near the lens.
 lanterns, windows, fire. A `track` (x, y, strength) moves it with a puppet's lantern. Give it the same `depth` as the layer it sits on, or it slides off during camera moves.
 
 **turntable** `{"kind":"turntable","asset":"tt_bear","x":0.5,"y":0.86,"h":0.4,"speed":120,"start":20,"dir":1,"platform":{"glow":"#4fd8ff","rx":0.46}}`:
-a puppet spinning on a little platform, made from a front and a back photo. `speed` in degrees per second (stop-motion
-time, so it steps on twos), `start` the angle at t = 0, `dir` 1 or -1, `from` delays the start. `platform: false` hides
-the disc; `rx` is its radius as a share of the puppet height. Track channels: `x`, `y`, `h`, `sy` (pop-up), `o` (opacity).
-Between two views the puppet narrows like a body turning edge-on, then the next drawing replaces it.
+a puppet spinning on a little platform, made from an 8-view turnaround sheet (or a front/back pair). `speed` in degrees
+per second (stop-motion time, so it steps on twos; ~150 shows each of 8 drawings for about 0.3 s), `start` the angle at
+t = 0, `dir` 1 or -1, `from` delays the start. `platform: false` hides the disc; `rx` is its radius as a share of the
+puppet height. Track channels: `x`, `y`, `h`, `o` (opacity). Each angle shows the nearest real drawing: the puppet is
+never squashed or stretched.
 
 **backdrop** `{"kind":"backdrop","colors":["#090b15","#1a1035"],"glow":"#8b6cff","grid":0.05}`: a dark studio
 background for promos: gradient, faint drifting grid (`cell`, `drift`), a slow light bloom and a vignette.
@@ -104,5 +105,5 @@ Text extras: `weight` (100-900), `glow` (text-shadow colour), `out` (fade the la
 - `rig`: `{"type":"rig","dir":…,"base":"body.png","size":…,"foot":…,"height":…,"parts":[{id,img,x,y,pivot,z}],"overlays":{…}}` from `rig` / `overlay`
 - `image`: `{"type":"image","src":…}` from `bg` (backgrounds, textures) or `prop` (with `size`)
 - `sprites`: `{"type":"sprites","dir":…,"cells":[…]}` from `slice --grid`
-- `turntable`: `{"type":"turntable","dir":…,"views":[{"img":"front.png"},{"img":"front.png","mirror":true},…],"dips":[…],"size":…,"anchor":…,"ref_h":…}` from `turntable`
-  (quarter mode: front 3/4 → mirrored front 3/4 → back 3/4 → mirrored back 3/4; front mode: front ↔ back)
+- `turntable`: `{"type":"turntable","dir":…,"views":[{"img":"00.png"},…,{"img":"02.png","mirror":true}],"size":…,"anchor":…,"ref_h":…}` from `turntable`
+  (views in turning order, one every 360/n degrees; `--order` sets it, `m` mirrors a view)

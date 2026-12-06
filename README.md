@@ -5,14 +5,14 @@
 **Stop-motion puppet films from one line.**<br>
 fal.ai draws the puppets and the sets. Code moves them. You approve every cent.
 
-<img src="docs/media/papercraft.gif" height="380" alt="A paper fox leaves its cottage and walks into a paper forest"> <img src="docs/media/wooden.gif" height="380" alt="A wooden toy bear wakes up on a workbench, waves and hops"> <img src="docs/media/clay.gif" height="380" alt="A clay penguin waddles, belly-slides and catches a snowflake">
+<img src="docs/media/papercraft.gif" height="300" alt="A paper fox leaves its cottage and walks into a paper forest"> <img src="docs/media/wooden.gif" height="300" alt="A wooden toy bear wakes up on a workbench, waves and hops"> <img src="docs/media/clay.gif" height="300" alt="A clay penguin waddles, belly-slides and catches a snowflake"> <img src="docs/media/felt.gif" height="300" alt="A felt bunny brings a lantern to a cold squirrel">
 
-*Papercraft · Wooden toy · Clay. Each film cost **$0.26 – $0.56** in image generation. No video model was used.*
+*Papercraft · Wooden toy · Clay · Felt. Each film cost **$0.26 – $0.56** in image generation. No video model was used.*
 
 <img src="docs/media/lineup.gif" width="560" alt="Eight puppets in five materials spinning on turntables">
 
-*Eight characters, five materials, each turning on a turntable. Two photos per character, the spin is code.*<br>
-▶ [Watch the 38 s promo cut](docs/media/promo_720.mp4): all of it in one video, made with $0.00 of new images.
+*Eight characters, five materials, each turning on a turntable. One 8-view sheet per character, the turn is code.*<br>
+▶ [Watch the 39 s promo cut](docs/media/promo_720.mp4): all of it in one video, made with $0.00 of new images.
 
 [Install](#install) · [How it works](#how-it-works) · [Styles](#styles) · [Examples](examples/) · [Docs](plugin/skills/kukla/references/)
 
@@ -39,8 +39,8 @@ Claude directs it, and kukla does the craft.
 - **A cost gate you can trust.** Every job is listed with its price before anything runs, and the approval token is a
   hash of exactly those jobs. Edit one prompt and the old approval is void.
 - **Free, local cut-outs.** ISNet matting on your machine keeps fuzzy fibres and pale details and drops studio shadows.
-- **Turntables from two photos.** A front and a back view become a puppet that spins on a little platform, for
-  character line-ups, galleries and promos.
+- **Turntables from one sheet.** An 8-view turnaround sheet becomes a puppet that turns on a little platform, for
+  character line-ups, galleries and promos. Real drawings at every angle, nothing stretched.
 - **It checks its own work.** Lint for tiny heroes, dead holds and platform safe zones; contact sheets, cut frames and
   motion stats before anything is delivered.
 
@@ -66,7 +66,7 @@ flowchart LR
 | Approve | `kukla cost` prints every job and price. Nothing is generated until you say yes. |
 | Generate | Nano Banana 2.1 with the approved character as reference for every later image; SAM 3 for rig masks. |
 | Build | Local matting, pose sheets aligned on the foot point, rigs with automatic pivots, blink overlays registered to the base image. |
-| Animate | `scene.json` → Remotion: stop-motion stepping on twos, camera moves with parallax, pop-up scale, flapping sprites, moving lantern light, material blob wipes, captions, logo end card. |
+| Animate | `scene.json` → Remotion: stop-motion stepping on twos, camera moves with parallax, pop-ups that rise from the page, flapping sprites, moving lantern light, material blob wipes, captions, logo end card. |
 | Review | Lint, contact sheet, cut frames, safe-zone overlay, longest still, loudness. Then the MP4 and a ready post text. |
 
 ## Install
@@ -122,11 +122,11 @@ Measured on the [examples](examples/), Nano Banana 2.1 at 2K:
 | Film | Images | Masks | fal.ai |
 |---|---|---|---|
 | [Fənər](examples/fener-felt-lantern), felt, 17.6 s, 3 shots | 9 | 4 | $0.56 |
-| [Paper fox](examples/papercraft-fox), 8.6 s, 3 shots | 7 | 3 | $0.41 |
+| [Paper fox](examples/papercraft-fox), 9 s, 3 shots | 8 | 3 | $0.48 |
 | [Wooden bear](examples/wooden-bear), 6 s | 4 | 3 | $0.26 |
 | [Clay penguin](examples/clay-penguin), 6 s (one set generated twice) | 5 | 2 | $0.31 |
-| [Character line-up](examples/character-lineup), 8 turntables | 12 at 1K | 0 | $0.49 |
-| [Promo cut](examples/promo-cut), 38.5 s, all of the above | 0 | 0 | $0.00 |
+| [Character line-up](examples/character-lineup), 8 turntables × 8 views | 4 + 8 sheets | 0 | $0.65 |
+| [Promo cut](examples/promo-cut), 39 s, all of the above | 0 | 0 | $0.00 |
 
 For scale: 6 seconds from a video model cost about $0.84 (Kling 3) to $2.40 (Veo 3.1) per take, at fal.ai list prices in December 2026.
 

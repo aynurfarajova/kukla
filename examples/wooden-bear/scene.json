@@ -8,7 +8,7 @@
     "style": "wooden",
     "safe": "none",
     "boil_px": 0.3,
-    "breathe": 0.004
+    "breathe": 0
   },
   "assets": {
     "wbear_act": {
@@ -168,24 +168,7 @@
               "cell": 1
             }
           ],
-          "idle": {
-            "breathe": 0.012
-          },
-          "track": [
-            {
-              "t": 1.2,
-              "sy": 1.0
-            },
-            {
-              "t": 1.3,
-              "sy": 0.94
-            },
-            {
-              "t": 1.45,
-              "sy": 1.0,
-              "ease": "settle"
-            }
-          ]
+          "track": []
         },
         {
           "kind": "actor",
@@ -254,9 +237,6 @@
               ],
               "dur": 0.17
             }
-          },
-          "idle": {
-            "breathe": 0.008
           }
         },
         {
@@ -302,20 +282,8 @@
               "t": 3.68,
               "y": 0.615,
               "ease": "in"
-            },
-            {
-              "t": 3.68,
-              "sy": 0.9
-            },
-            {
-              "t": 3.9,
-              "sy": 1.0,
-              "ease": "settle"
             }
-          ],
-          "idle": {
-            "breathe": 0.008
-          }
+          ]
         },
         {
           "kind": "actor",
@@ -335,9 +303,6 @@
               ],
               "dur": 0.17
             }
-          },
-          "idle": {
-            "breathe": 0.008
           }
         }
       ]

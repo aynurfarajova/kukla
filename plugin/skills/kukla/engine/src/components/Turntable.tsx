@@ -9,8 +9,8 @@ const wrap = (a: number, m: number) => ((a % m) + m) % m;
 /**
  * A puppet spinning on a little turntable — made from two photos (front, back) and code, no 3D model.
  * The angle is stop-motion time (held on twos), so the spin reads as hand-turned frame by frame.
- * Between two views the puppet narrows (cos of the angle to the nearest view), like a real body turning
- * edge-on, then the next drawing replaces it. A 3/4 pair gives four views (two mirrored), a front/back pair two.
+ * Each angle shows the nearest real drawing of the puppet; nothing is ever squashed or stretched.
+ * Best with an 8-view turnaround sheet (one drawing every 45°); a front/back pair works for a quick flip.
  */
 export const Turntable: React.FC<{l: TurntableLayer; t: number}> = ({l, t}) => {
   const {scene, film, W, H} = useScene();
@@ -19,7 +19,6 @@ export const Turntable: React.FC<{l: TurntableLayer; t: number}> = ({l, t}) => {
   const x = keyed(l.track, 'x', t, l.x) * W;
   const y = keyed(l.track, 'y', t, l.y) * H;
   const h = keyed(l.track, 'h', t, l.h) * H;
-  const pop = keyed(l.track, 'sy', t, 1);
   const op = keyed(l.track, 'o', t, 1);
 
   const n = a.views.length;
@@ -27,12 +26,6 @@ export const Turntable: React.FC<{l: TurntableLayer; t: number}> = ({l, t}) => {
   const theta = (l.start ?? 0) + (l.dir ?? 1) * (l.speed ?? 150) * Math.max(0, t - (l.from ?? 0));
   const th = wrap(theta, 360);
   const idx = Math.floor(wrap(th + span / 2, 360) / span) % n;
-  let d = th - idx * span;
-  if (d > 180) d -= 360;
-  if (d < -180) d += 360;
-  const u = Math.min(1, Math.abs(d) / (span / 2));
-  const dip = a.dips[d >= 0 ? idx : (idx - 1 + n) % n] ?? 0.5;
-  const sx = dip + (1 - dip) * Math.cos((u * Math.PI) / 2);
   const view = a.views[idx];
   const light = 0.92 + 0.1 * Math.cos((th * Math.PI) / 180 - 0.6);   // key light from the front-left
 
@@ -54,7 +47,7 @@ export const Turntable: React.FC<{l: TurntableLayer; t: number}> = ({l, t}) => {
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: op}}>
       {pf && (
-        <svg width={rx * 2} height={ry * 3.2} style={{position: 'absolute', left: x - rx, top: y - ry * 1.2, overflow: 'visible', transform: `scaleY(${pop})`, transformOrigin: '50% 37%'}}>
+        <svg width={rx * 2} height={ry * 3.2} style={{position: 'absolute', left: x - rx, top: y - ry * 1.2, overflow: 'visible', }}>
           <defs>
             <radialGradient id={`pg${l.asset}`} cx="50%" cy="40%" r="60%">
               <stop offset="0%" stopColor={pf.rim} />
@@ -69,7 +62,7 @@ export const Turntable: React.FC<{l: TurntableLayer; t: number}> = ({l, t}) => {
         </svg>
       )}
       <div style={{position: 'absolute', left: x - ax, top: y - ay, width: bw, height: bh, transformOrigin: `${ax}px ${ay}px`,
-        transform: `scale(${sx * (view.mirror ? -1 : 1)}, ${pop})`, filter: `brightness(${light.toFixed(3)})`}}>
+        transform: `scaleX(${view.mirror ? -1 : 1})`, filter: `brightness(${light.toFixed(3)})`}}>
         <Img src={src(film, `${a.dir}/${view.img}`)} style={{width: '100%', height: '100%'}} />
       </div>
     </div>

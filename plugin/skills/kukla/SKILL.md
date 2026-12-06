@@ -56,7 +56,7 @@ If the user said how to proceed (or is away), take the defaults, state them at t
 | 6 | Process: `$K slice` (look at `out/slice_*.jpg`), `$K rig` (parts from masks), `$K overlay` (blink; auto-aligned, auto region), `$K bg`, `$K prop`, `$K slice --grid` for fx sprites; then **always** `$K catalog` again after any re-processing, or scene.json keeps the old asset data | rig.md |
 | 7 | Write `scene.json` shots (layers, tracks, rig motion, overlays, sprites, glows, camera, transitions, captions, end card) | scene-spec.md |
 | 8 | `$K lint` until clean → `$K render <film> --still <t>` at key moments, look → `$K render --preview` → `$K review` (contact, cuts, safe zone, motion stats) → fix → again | quality.md |
-| 6b | Character line-up / turntable (optional): queue a back view per character (`--kind back --refs raw/char.png`, add `--view "seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle"` for a 3/4 character), then `$K turntable <film> --name tt_x --front raw/char.png --back raw/back.png --mode quarter|front`. The spin is code: no 3D model, no video model | scene-spec.md |
+| 6b | Character line-up / turntable (optional): one 8-view sheet per character (`--kind turnaround --refs raw/char.png`, 2K), then `$K turntable <film> --name tt_x --sheet raw/turn_x.png`. Look at the sheet first: image models often repeat a side or swap the order, so pass the real turn with `--order 0,1,2,3,4,5,2m,1m` (`m` = mirrored, fills a missing side). The spin is code: no 3D model, no video model | scene-spec.md |
 | 9 | Sound: put music/sfx paths in `scene.json` `audio` → `$K sound <film>` → numbers in the report | |
 | 10 | `$K render <film>` (full quality) → `$K review` once more → deliver | |
 
@@ -74,20 +74,26 @@ If the user said how to proceed (or is away), take the defaults, state them at t
 
 - Everything steps **on twos** (12 drawings/s); the camera too, unless `film.camera_on: 1`.
 - **Rig for small life, sheets for big actions:** ears, arms, tail, scarf ends wave ±4-25° around their joints; blinks
-  every 2-4 s; breathing on every actor. A stand, a jump, a crouch, a turn is a pose-sheet cell swap.
+  every 2-4 s. A stand, a jump, a crouch, a turn is a pose-sheet cell swap.
+- **Never stretch a puppet.** No squash and stretch, no pop-up scaling, no breathing scale: on a puppet made of felt,
+  paper, wood or clay it reads as rubber. Bodies change only by swapping drawings; things appear with a move or a fade.
+- **Walks:** an 8-pose sheet (contact, down, passing, up × 2) sliced with `--anchor body`, cycled at 8 fps, so the body
+  stays steady and only the legs change. Keep the travel speed close to one stride per cycle or the feet slide.
 - A new beat every 1-1.5 s (look, blink, ear flick, step, prop moves). No hold over ~2 s without a local motion.
 - Pose to pose with `"ease": "settle"` for overshoot and settle; anticipation before big moves (small opposite key).
 - Hero big: ≥ 30% of the short side in wides, ≥ 45% in mediums. Feet always on the ground point; contact shadow on.
 - Effects (snow, sparkles, dust, birds) as sprites from a generated fx sheet (`cycle_fps` flaps wings); dots only for distant snow.
 - Light that moves with a puppet (a lantern) is a `glow` layer with a `track`; a light that sits on the set uses the set's `depth`.
-- Papercraft pop-ups: animate the `sy` track channel from 0.02 to 1 with `"ease": "settle"`.
+- Papercraft pop-ups: the puppet rises from behind the page edge (`y` track with `"ease": "settle"`), never a vertical scale.
 - Switch a puppet between its rig and its pose cells inside one shot with two actor layers and `show: [t0, t1]`.
 - Re-cut, re-frame or combine finished films without new images: copy their assets into one film, prefix asset ids,
   stack the shots; change the aspect with `focus` on sets and remapped `y`/`h` (see scene-spec.md). Zero fal cost.
 - A message card is a `bg` colour + `text` layer (words pop in at reading pace) + the puppets waving; never draw text
   with the image model.
-- A character "turning around" is a `turntable` layer (two photos, spun in code on twos, on a small platform). Use it for
-  line-ups and galleries; a turn inside a story is still a pose-sheet cell.
+- A character "turning around" is a `turntable` layer (8 drawings from one turnaround sheet, shown on twos on a small
+  platform). Use it for line-ups and galleries; a turn inside a story is still a pose-sheet cell.
+- Every film of one delivery shares one aspect (all 4:5 for LinkedIn): re-frame a 9:16 film from its own images with
+  `focus` and remapped `y`/`h` before putting it in a promo; never show a mixed-size set.
 - Promo cuts: render each film, then show them as framed `video` panels on a `backdrop`, with the real numbers
   (images used, spend from the ledger) as text chips. Zero fal cost.
 - Material wipe (`blob_wipe`) with the style's generated texture between places; cuts within a place; dissolve for time.

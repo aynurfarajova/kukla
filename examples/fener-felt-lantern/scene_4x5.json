@@ -1,0 +1,604 @@
+{
+  "film": {
+    "name": "kukla_felt",
+    "fps": 24,
+    "on": 2,
+    "width": 1080,
+    "height": 1350,
+    "style": "felt",
+    "safe": "none",
+    "boil_px": 0.5,
+    "breathe": 0
+  },
+  "grade": {
+    "tint": "#1b2a52",
+    "tint_amount": 0.06,
+    "vignette": 0.32,
+    "grain": 0.035,
+    "bloom": 0.25
+  },
+  "shadow": {
+    "kind": "contact",
+    "strength": 0.45,
+    "width": 0.75
+  },
+  "caption_style": {
+    "font": "Montserrat",
+    "weight": 800,
+    "size": 0.045,
+    "color": "#fff8ee",
+    "stroke": "#1b2238"
+  },
+  "assets": {
+    "felt_bunny_act": {
+      "type": "cells",
+      "dir": "assets/felt/bunny_act",
+      "cells": [
+        "00.png",
+        "01.png",
+        "02.png",
+        "03.png",
+        "04.png",
+        "05.png"
+      ],
+      "size": [
+        428,
+        664
+      ],
+      "anchor": [
+        179,
+        652
+      ],
+      "ref_h": 611
+    },
+    "felt_squirrel_act": {
+      "type": "cells",
+      "dir": "assets/felt/squirrel_act",
+      "cells": [
+        "00.png",
+        "01.png",
+        "02.png",
+        "03.png"
+      ],
+      "size": [
+        789,
+        653
+      ],
+      "anchor": [
+        390,
+        641
+      ],
+      "ref_h": 547
+    },
+    "felt_field": {
+      "type": "image",
+      "src": "assets/felt/field.jpg"
+    },
+    "felt_tree": {
+      "type": "image",
+      "src": "assets/felt/tree.jpg"
+    },
+    "felt_tree_warm": {
+      "type": "image",
+      "src": "assets/felt/tree_warm.jpg"
+    },
+    "felt_tex_wool": {
+      "type": "image",
+      "src": "assets/felt/tex_wool.jpg"
+    }
+  },
+  "shots": [
+    {
+      "id": "felt_field",
+      "dur": 5.0,
+      "camera": {
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1.0
+        },
+        "to": {
+          "x": 0.52,
+          "y": 0.52,
+          "zoom": 1.07
+        },
+        "ease": "inOut"
+      },
+      "layers": [
+        {
+          "kind": "bg",
+          "asset": "felt_field",
+          "depth": 0,
+          "focus": 0.62
+        },
+        {
+          "kind": "sprites",
+          "count": 60,
+          "motion": "fall",
+          "speed": 0.0853,
+          "size": [
+            0.0043,
+            0.01
+          ],
+          "depth": 0.1,
+          "seed": 1,
+          "wind": 0.04,
+          "opacity": 0.8
+        },
+        {
+          "kind": "glow",
+          "x": 0.35,
+          "y": 0.7435,
+          "r": 0.1067,
+          "color": "#ffb055",
+          "flicker": 0.25,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0.3,
+              "x": 0.35,
+              "y": 0.7435
+            },
+            {
+              "t": 3.4,
+              "x": 0.68,
+              "y": 0.7435,
+              "ease": "linear"
+            },
+            {
+              "t": 3.9,
+              "x": 0.62,
+              "y": 0.7719
+            },
+            {
+              "t": 4.0,
+              "x": 0.6,
+              "y": 0.7506
+            }
+          ]
+        },
+        {
+          "kind": "actor",
+          "asset": "felt_bunny_act",
+          "x": 0.22,
+          "y": 0.8715,
+          "h": 0.4267,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0.3,
+              "x": 0.22
+            },
+            {
+              "t": 3.4,
+              "x": 0.55,
+              "ease": "linear"
+            },
+            {
+              "t": 3.9,
+              "rot": -1.6
+            },
+            {
+              "t": 4.0,
+              "rot": 1.6
+            },
+            {
+              "t": 4.1,
+              "rot": -1.6
+            },
+            {
+              "t": 4.2,
+              "rot": 1.6
+            },
+            {
+              "t": 4.3,
+              "rot": -1.6
+            },
+            {
+              "t": 4.4,
+              "rot": 1.6
+            },
+            {
+              "t": 4.5,
+              "rot": -1.6
+            },
+            {
+              "t": 4.6,
+              "rot": 1.6
+            },
+            {
+              "t": 4.7,
+              "rot": -1.6
+            },
+            {
+              "t": 4.8,
+              "rot": 1.6
+            },
+            {
+              "t": 4.9,
+              "rot": -1.6
+            },
+            {
+              "t": 5.0,
+              "rot": 1.6
+            }
+          ],
+          "cells": [
+            {
+              "t": 0,
+              "cell": 0
+            },
+            {
+              "t": 3.4,
+              "cell": 0
+            },
+            {
+              "t": 3.9,
+              "cell": 3
+            }
+          ],
+          "cycle": {
+            "cells": [
+              1,
+              2
+            ],
+            "fps": 4,
+            "from": 0.3,
+            "to": 3.4
+          }
+        },
+        {
+          "kind": "sprites",
+          "count": 120,
+          "motion": "fall",
+          "speed": 0.1991,
+          "size": [
+            0.0085,
+            0.0313
+          ],
+          "depth": 0.95,
+          "seed": 3,
+          "wind": 0.07
+        }
+      ]
+    },
+    {
+      "id": "felt_hollow",
+      "dur": 6.0,
+      "in": {
+        "kind": "blob_wipe",
+        "asset": "felt_tex_wool",
+        "dur": 0.6,
+        "from": "tl"
+      },
+      "camera": {
+        "from": {
+          "x": 0.5,
+          "y": 0.52,
+          "zoom": 1.03
+        },
+        "to": {
+          "x": 0.55,
+          "y": 0.55,
+          "zoom": 1.09
+        },
+        "ease": "inOut"
+      },
+      "layers": [
+        {
+          "kind": "bg",
+          "asset": "felt_tree",
+          "depth": 0,
+          "focus": 0.62
+        },
+        {
+          "kind": "sprites",
+          "count": 50,
+          "motion": "fall",
+          "speed": 0.0711,
+          "size": [
+            0.0043,
+            0.01
+          ],
+          "depth": 0.1,
+          "seed": 7,
+          "wind": 0.03,
+          "opacity": 0.8
+        },
+        {
+          "kind": "actor",
+          "asset": "felt_squirrel_act",
+          "x": 0.76,
+          "y": 0.7293,
+          "h": 0.2276,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0.0,
+              "rot": -1.2800000000000002
+            },
+            {
+              "t": 0.2,
+              "rot": 1.2800000000000002
+            },
+            {
+              "t": 0.4,
+              "rot": -1.2800000000000002
+            },
+            {
+              "t": 0.6,
+              "rot": 1.2800000000000002
+            },
+            {
+              "t": 0.8,
+              "rot": -1.2800000000000002
+            },
+            {
+              "t": 1.0,
+              "rot": 1.2800000000000002
+            },
+            {
+              "t": 1.2,
+              "rot": -1.2800000000000002
+            },
+            {
+              "t": 1.4,
+              "rot": 1.2800000000000002
+            },
+            {
+              "t": 1.6,
+              "rot": -1.2800000000000002
+            },
+            {
+              "t": 1.8,
+              "rot": 1.2800000000000002
+            },
+            {
+              "t": 2.0,
+              "rot": -1.2800000000000002
+            },
+            {
+              "t": 2.2,
+              "rot": 1.2800000000000002
+            }
+          ],
+          "cells": [
+            {
+              "t": 0,
+              "cell": 0
+            },
+            {
+              "t": 3.2,
+              "cell": 1
+            },
+            {
+              "t": 4.6,
+              "cell": 2
+            }
+          ],
+          "light": {
+            "brightness": 0.92
+          }
+        },
+        {
+          "kind": "glow",
+          "x": 0.0,
+          "y": 0.7577,
+          "r": 0.1067,
+          "color": "#ffb055",
+          "flicker": 0.25,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0.4,
+              "x": 0.010000000000000009,
+              "y": 0.7577
+            },
+            {
+              "t": 2.8,
+              "x": 0.53,
+              "y": 0.7577,
+              "ease": "linear"
+            },
+            {
+              "t": 3.8,
+              "x": 0.53,
+              "y": 0.8146,
+              "ease": "inOut"
+            }
+          ]
+        },
+        {
+          "kind": "actor",
+          "asset": "felt_bunny_act",
+          "x": -0.12,
+          "y": 0.8857,
+          "h": 0.4267,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0.4,
+              "x": -0.12
+            },
+            {
+              "t": 2.8,
+              "x": 0.4,
+              "ease": "linear"
+            }
+          ],
+          "cells": [
+            {
+              "t": 0,
+              "cell": 1
+            },
+            {
+              "t": 2.8,
+              "cell": 0
+            },
+            {
+              "t": 3.8,
+              "cell": 4
+            }
+          ],
+          "cycle": {
+            "cells": [
+              1,
+              2
+            ],
+            "fps": 4,
+            "from": 0.4,
+            "to": 2.8
+          }
+        },
+        {
+          "kind": "sprites",
+          "count": 70,
+          "motion": "fall",
+          "speed": 0.1422,
+          "size": [
+            0.0085,
+            0.0284
+          ],
+          "depth": 0.95,
+          "seed": 9,
+          "wind": 0.04
+        }
+      ]
+    },
+    {
+      "id": "felt_warm",
+      "dur": 5.5,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.8
+      },
+      "camera": {
+        "from": {
+          "x": 0.55,
+          "y": 0.55,
+          "zoom": 1.09
+        },
+        "to": {
+          "x": 0.58,
+          "y": 0.6,
+          "zoom": 1.16
+        },
+        "ease": "inOut"
+      },
+      "layers": [
+        {
+          "kind": "bg",
+          "asset": "felt_tree_warm",
+          "depth": 0,
+          "focus": 0.62
+        },
+        {
+          "kind": "glow",
+          "x": 0.77,
+          "y": 0.6013,
+          "r": 0.2133,
+          "color": "#ffb347",
+          "flicker": 0.18,
+          "depth": 0,
+          "strength": 0.7
+        },
+        {
+          "kind": "sprites",
+          "count": 40,
+          "motion": "fall",
+          "speed": 0.0498,
+          "size": [
+            0.0057,
+            0.0171
+          ],
+          "depth": 0.5,
+          "seed": 11,
+          "wind": 0.01,
+          "opacity": 0.85
+        },
+        {
+          "kind": "actor",
+          "asset": "felt_squirrel_act",
+          "x": 0.76,
+          "y": 0.7293,
+          "h": 0.2276,
+          "depth": 0.6,
+          "cells": [
+            {
+              "t": 0,
+              "cell": 2
+            },
+            {
+              "t": 1.6,
+              "cell": 3
+            },
+            {
+              "t": 3.6,
+              "cell": 2
+            }
+          ],
+          "light": {
+            "warm": 0.25
+          }
+        },
+        {
+          "kind": "glow",
+          "x": 0.53,
+          "y": 0.6155,
+          "r": 0.1138,
+          "color": "#ffb055",
+          "flicker": 0.22,
+          "depth": 0.6
+        },
+        {
+          "kind": "actor",
+          "asset": "felt_bunny_act",
+          "x": 0.4,
+          "y": 0.8857,
+          "h": 0.4267,
+          "depth": 0.6,
+          "cells": [
+            {
+              "t": 0,
+              "cell": 5
+            }
+          ],
+          "light": {
+            "warm": 0.2
+          },
+          "track": [
+            {
+              "t": 0.6,
+              "y": 0.8857
+            },
+            {
+              "t": 0.8,
+              "y": 0.8644,
+              "ease": "out"
+            },
+            {
+              "t": 1.0,
+              "y": 0.8857,
+              "ease": "in"
+            },
+            {
+              "t": 3.0,
+              "y": 0.8857
+            },
+            {
+              "t": 3.2,
+              "y": 0.8644,
+              "ease": "out"
+            },
+            {
+              "t": 3.4,
+              "y": 0.8857,
+              "ease": "in"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "captions": []
+}

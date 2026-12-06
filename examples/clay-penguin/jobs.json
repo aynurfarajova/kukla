@@ -119,25 +119,5 @@
     },
     "status": "done",
     "cost": 0.005
-  },
-  {
-    "id": "back_peng",
-    "kind": "back",
-    "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
-    "refs": [
-      "raw/char_penguin.png"
-    ],
-    "params": {
-      "resolution": "1K",
-      "output_format": "png",
-      "aspect_ratio": "auto"
-    },
-    "out": "raw/back_peng.png",
-    "meta": {
-      "turntable": "back"
-    },
-    "status": "done",
-    "cost": 0.0415
   }
 ]

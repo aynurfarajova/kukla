@@ -80,6 +80,9 @@ def cmd_prompt(a):
              "change": a.change, "aspect": fj["aspect"]}
     meta = {}
     params = {"resolution": a.res, "output_format": "png"}
+    if a.kind == "turnaround":                    # 8 views in one image: the real turn for a turntable
+        meta.update({"rows": 2, "cols": 4, "n": 8, "turntable": True})
+        params["aspect_ratio"] = "16:9"
     if a.kind == "back":                          # back view for a code-driven turntable
         slots["view"] = a.view or "seen from directly behind"
         meta["turntable"] = "back"
@@ -98,7 +101,7 @@ def cmd_prompt(a):
         params["aspect_ratio"] = "auto"
     elif a.kind == "texture":
         params["aspect_ratio"] = fj["aspect"]
-    if a.kind in ("sheet", "back", "closeup", "variant", "set_variant", "background_view") and not refs:
+    if a.kind in ("sheet", "back", "turnaround", "closeup", "variant", "set_variant", "background_view") and not refs:
         raise SystemExit(f"{a.kind} needs --refs (the character sheet or main background) for consistency")
     text = P.fill(st, a.kind, **{k: v for k, v in slots.items() if v is not None})
     if a.extra:
@@ -184,14 +187,14 @@ def cmd_cutout(a):
 def cmd_slice(a):
     film = Path(a.film)
     rgba = A.load_rgba(a.src)
-    if not a.grid:
-        rgba, how = A.matte_sheet(rgba, a.rows, a.cols)
-    else:
-        rgba, how = A.matte_sheet(rgba, a.rows, a.cols)
+    rgba, how = A.matte_sheet(rgba, a.rows, a.cols)
     print(f"cut-out: {how}")
     cells, warns = A.slice_sheet(rgba, a.rows, a.cols, a.n, "grid" if a.grid else "subject")
     for w in warns:
         print("warning:", w)
+    if a.anchor == "body":
+        # walk/run cycles: hold the body still and let the legs move, instead of pinning the lowest paw
+        cells = [(c, {**an, "foot": [an["center"][0], an["foot"][1]]}) if c is not None else (c, an) for c, an in cells]
     canv, meta = A.normalize_cells(cells, a.neutral)
     d = film / "assets" / ("fx" if a.grid else "cells") / a.name
     d.mkdir(parents=True, exist_ok=True)
@@ -276,44 +279,42 @@ def cmd_prop(a):
 
 
 def cmd_turntable(a):
-    """Front + back photo of one puppet -> a turntable asset that spins in code (no 3D, no video model).
-    quarter: the front is a 3/4 view, so the spin runs front 3/4 -> mirrored front 3/4 -> back 3/4 -> mirrored back 3/4.
-    front:   a straight front and a straight back, flipped like a card through the side view."""
+    """A puppet that turns on a turntable, in code. Best: an 8-view turnaround sheet (`--sheet`, one drawing every 45°).
+    Quick: a front and a back photo (`--front/--back`). Views are swapped, never squashed or stretched."""
     film = Path(a.film)
     out_dir = film / "assets" / "turntables" / a.name
     out_dir.mkdir(parents=True, exist_ok=True)
-    cells = []
-    for p in (a.front, a.back):
-        rgba, how = A.matte(A.load_rgba(p))
-        x0, y0, x1, y1 = A.bbox_of(rgba[..., 3])
-        cells.append(A.pad(rgba[y0:y1, x0:x1], 6))
-        print(f"{Path(p).name}: {how}")
-    # same height for both views, so the puppet never grows while it turns
-    hf = A.anchors(cells[0][..., 3])["height"]
-    hb = A.anchors(cells[1][..., 3])["height"]
-    if abs(hb - hf) > 2:
-        from PIL import Image
-        k = hf / hb
-        im = Image.fromarray((np.clip(cells[1], 0, 1) * 255).astype(np.uint8), "RGBA")
-        im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-        cells[1] = np.asarray(im).astype(np.float32) / 255
+    if a.sheet:
+        rgba, how = A.matte_sheet(A.load_rgba(a.sheet), 2, 4)
+        cells, warns = A.slice_sheet(rgba, 2, 4, 8, "grid")
+        for w in warns:
+            print("WARN", w)
+        print(f"cut-out: {how}")
+    else:
+        cells = []
+        for p in (a.front, a.back):
+            r, how = A.matte(A.load_rgba(p))
+            x0, y0, x1, y1 = A.bbox_of(r[..., 3])
+            c = A.pad(r[y0:y1, x0:x1], 6)
+            cells.append((c, A.anchors(c[..., 3])))
     pairs = []
-    for c in cells:
-        an = A.anchors(c[..., 3])
-        an["foot"] = [an["center"][0], an["foot"][1]]     # spin about the body's centre line, not the feet
+    for c, an in cells:
+        an = dict(an)
+        an["foot"] = [an["center"][0], an["foot"][1]]     # turn about the body's centre line, not the feet
         pairs.append((c, an))
     canv, meta = A.normalize_cells(pairs, 0)
-    names = ["front.png", "back.png"]
+    names = [f"{i:02d}.png" for i in range(len(canv))]
     for cv, n in zip(canv, names):
         A.save_rgba(cv, out_dir / n)
-    if a.mode == "quarter":
-        views = [{"img": "front.png"}, {"img": "front.png", "mirror": True}, {"img": "back.png"}, {"img": "back.png", "mirror": True}]
-        dips = [0.88, 0.5, 0.88, 0.5]
-    else:
-        views = [{"img": "front.png"}, {"img": "back.png"}]
-        dips = [0.2, 0.2]
-    register(film, a.name, {"type": "turntable", "dir": str(out_dir.relative_to(film)), "views": views, "dips": dips,
-                            "size": meta["size"], "anchor": meta["anchor"], "ref_h": meta["ref_h"], "mode": a.mode})
+    # Image models do not always keep the asked view order: look at the sheet and pass the real turn, e.g.
+    # --order 0,1,2,3,4,5,2m,1m  ("m" = mirrored, to fill a missing side from the opposite one)
+    order = [o.strip() for o in (a.order or ",".join(map(str, range(len(names))))).split(",") if o.strip()]
+    views = [{"img": names[int(o.rstrip("m"))], **({"mirror": True} if o.endswith("m") else {})} for o in order]
+    register(film, a.name, {"type": "turntable", "dir": str(out_dir.relative_to(film)), "views": views,
+                            "size": meta["size"], "anchor": meta["anchor"], "ref_h": meta["ref_h"]})
+    (film / "out").mkdir(exist_ok=True)
+    A.preview(canv, film / "out" / f"turntable_{a.name}.jpg", meta, cols=4)
+    print(f"{len(names)} views -> {out_dir.relative_to(film)}; preview out/turntable_{a.name}.jpg (check the order: front, then turning to its left)")
 
 
 def cmd_catalog(a):
@@ -440,7 +441,7 @@ def main():
 
     p = sub.add_parser("prompt", help="queue one generation job from a style template")
     p.add_argument("film"); p.add_argument("id")
-    p.add_argument("--kind", required=True, choices=["character", "sheet", "back", "closeup", "variant", "set_variant", "background", "background_view", "prop", "fx", "texture"])
+    p.add_argument("--kind", required=True, choices=["character", "sheet", "turnaround", "back", "closeup", "variant", "set_variant", "background", "background_view", "prop", "fx", "texture"])
     for k in ("subject", "scene", "stage", "light", "view", "change", "poses", "refs", "extra", "model", "style"):
         p.add_argument(f"--{k}")
     p.add_argument("--n", type=int, default=4); p.add_argument("--rows", type=int); p.add_argument("--cols", type=int)
@@ -461,7 +462,8 @@ def main():
     p = sub.add_parser("cutout"); p.add_argument("src"); p.add_argument("out"); p.add_argument("--method", default="auto", choices=["auto", "isnet", "key"]); p.set_defaults(f=cmd_cutout)
     p = sub.add_parser("slice"); p.add_argument("film"); p.add_argument("src"); p.add_argument("--name", required=True)
     p.add_argument("--rows", type=int, required=True); p.add_argument("--cols", type=int, required=True); p.add_argument("--n", type=int)
-    p.add_argument("--neutral", type=int, default=0); p.add_argument("--grid", action="store_true"); p.set_defaults(f=cmd_slice)
+    p.add_argument("--neutral", type=int, default=0); p.add_argument("--grid", action="store_true")
+    p.add_argument("--anchor", choices=["feet", "body"], default="feet", help="body: walk cycles, the body stays put and the legs move"); p.set_defaults(f=cmd_slice)
     p = sub.add_parser("rig"); p.add_argument("film"); p.add_argument("base"); p.add_argument("--name", required=True)
     p.add_argument("--part", action="append", required=True, help="name=mask.png (repeat)"); p.add_argument("--z", action="append", help="name=back")
     p.set_defaults(f=cmd_rig)
@@ -470,8 +472,9 @@ def main():
     p = sub.add_parser("bg"); p.add_argument("film"); p.add_argument("src"); p.add_argument("--name", required=True); p.set_defaults(f=cmd_bg)
     p = sub.add_parser("prop"); p.add_argument("film"); p.add_argument("src"); p.add_argument("--name", required=True); p.set_defaults(f=cmd_prop)
     p = sub.add_parser("turntable", help="front + back view -> a puppet that spins on a turntable, in code")
-    p.add_argument("film"); p.add_argument("--name", required=True); p.add_argument("--front", required=True); p.add_argument("--back", required=True)
-    p.add_argument("--mode", choices=["quarter", "front"], default="front"); p.set_defaults(f=cmd_turntable)
+    p.add_argument("film"); p.add_argument("--name", required=True); p.add_argument("--sheet", help="8-view turnaround sheet (2x4)")
+    p.add_argument("--front"); p.add_argument("--back"); p.add_argument("--order", help="view order, e.g. 0,1,2,3,4,5,2m,1m")
+    p.set_defaults(f=cmd_turntable)
     p = sub.add_parser("catalog", help="copy registered assets into scene.json"); p.add_argument("film"); p.set_defaults(f=cmd_catalog)
     p = sub.add_parser("lint"); p.add_argument("film"); p.set_defaults(f=cmd_lint)
     p = sub.add_parser("sound"); p.add_argument("film"); p.add_argument("--check", action="store_true"); p.add_argument("--file"); p.set_defaults(f=cmd_sound)

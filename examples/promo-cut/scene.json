@@ -16,248 +16,317 @@
       "dir": "assets/turntables/tt_fox",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "front.png",
-          "mirror": true
+          "img": "01.png"
         },
         {
-          "img": "back.png"
+          "img": "02.png"
         },
         {
-          "img": "back.png",
-          "mirror": true
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
         }
       ],
-      "dips": [
-        0.88,
-        0.5,
-        0.88,
-        0.5
-      ],
       "size": [
-        1153,
-        1546
+        464,
+        602
       ],
       "anchor": [
-        592,
-        1526
+        228,
+        591
       ],
-      "ref_h": 1512,
-      "mode": "quarter"
+      "ref_h": 580
     },
     "tt_bunny": {
       "type": "turntable",
       "dir": "assets/turntables/tt_bunny",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "front.png",
-          "mirror": true
+          "img": "01.png"
         },
         {
-          "img": "back.png"
+          "img": "02.png"
         },
         {
-          "img": "back.png",
-          "mirror": true
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
         }
       ],
-      "dips": [
-        0.88,
-        0.5,
-        0.88,
-        0.5
-      ],
       "size": [
-        1070,
-        1772
+        408,
+        675
       ],
       "anchor": [
-        529,
-        1750
+        201,
+        663
       ],
-      "ref_h": 1730,
-      "mode": "quarter"
+      "ref_h": 647
     },
     "tt_wbear": {
       "type": "turntable",
       "dir": "assets/turntables/tt_wbear",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "front.png",
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "02.png",
           "mirror": true
         },
         {
-          "img": "back.png"
-        },
-        {
-          "img": "back.png",
+          "img": "01.png",
           "mirror": true
         }
       ],
-      "dips": [
-        0.88,
-        0.5,
-        0.88,
-        0.5
-      ],
       "size": [
-        1037,
-        1794
+        408,
+        644
       ],
       "anchor": [
-        517,
-        1775
+        203,
+        633
       ],
-      "ref_h": 1760,
-      "mode": "quarter"
+      "ref_h": 611
     },
     "tt_penguin": {
       "type": "turntable",
       "dir": "assets/turntables/tt_penguin",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "front.png",
-          "mirror": true
+          "img": "01.png"
         },
         {
-          "img": "back.png"
+          "img": "02.png"
         },
         {
-          "img": "back.png",
+          "img": "05.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png",
           "mirror": true
         }
       ],
-      "dips": [
-        0.88,
-        0.5,
-        0.88,
-        0.5
-      ],
       "size": [
-        1018,
-        1605
+        435,
+        648
       ],
       "anchor": [
-        518,
-        1580
+        217,
+        635
       ],
-      "ref_h": 1564,
-      "mode": "quarter"
+      "ref_h": 624
     },
     "tt_robot": {
       "type": "turntable",
       "dir": "assets/turntables/tt_robot",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "back.png"
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
         }
       ],
-      "dips": [
-        0.2,
-        0.2
-      ],
       "size": [
-        485,
-        896
+        361,
+        649
       ],
       "anchor": [
-        243,
-        885
+        179,
+        637
       ],
-      "ref_h": 877,
-      "mode": "front"
+      "ref_h": 617
     },
     "tt_chick": {
       "type": "turntable",
       "dir": "assets/turntables/tt_chick",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "back.png"
+          "img": "01.png"
+        },
+        {
+          "img": "02.png",
+          "mirror": true
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png",
+          "mirror": true
         }
       ],
-      "dips": [
-        0.2,
-        0.2
-      ],
       "size": [
-        619,
-        785
+        506,
+        646
       ],
       "anchor": [
-        310,
-        772
+        256,
+        633
       ],
-      "ref_h": 762,
-      "mode": "front"
+      "ref_h": 611
     },
     "tt_duck": {
       "type": "turntable",
       "dir": "assets/turntables/tt_duck",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "back.png"
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
         }
       ],
-      "dips": [
-        0.2,
-        0.2
-      ],
       "size": [
-        565,
-        750
+        427,
+        581
       ],
       "anchor": [
-        275,
-        736
+        214,
+        567
       ],
-      "ref_h": 725,
-      "mode": "front"
+      "ref_h": 533
     },
     "tt_elephant": {
       "type": "turntable",
       "dir": "assets/turntables/tt_elephant",
       "views": [
         {
-          "img": "front.png"
+          "img": "00.png"
         },
         {
-          "img": "back.png"
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
         }
       ],
-      "dips": [
-        0.2,
-        0.2
-      ],
       "size": [
-        629,
-        693
+        635,
+        557
       ],
       "anchor": [
-        312,
-        680
+        323,
+        544
       ],
-      "ref_h": 671,
-      "mode": "front"
+      "ref_h": 522
     }
   },
   "shots": [
@@ -280,20 +349,19 @@
           "x": 0.5,
           "y": 0.86,
           "h": 0.4,
-          "speed": 120,
-          "start": 20,
+          "speed": 150,
+          "start": 0,
           "platform": {
             "glow": "#4fd8ff"
           },
           "track": [
             {
               "t": 0,
-              "sy": 0.6
+              "o": 0
             },
             {
-              "t": 0.35,
-              "sy": 1.0,
-              "ease": "settle"
+              "t": 0.3,
+              "o": 1
             }
           ]
         },
@@ -350,7 +418,7 @@
     },
     {
       "id": "s_paper",
-      "dur": 6.6,
+      "dur": 7.2,
       "in": {
         "kind": "dissolve",
         "dur": 0.3
@@ -577,9 +645,9 @@
           "src": "assets/clips/kukla_felt.mp4",
           "x": 0.5,
           "y": 0.5,
-          "w": 0.52,
+          "w": 0.74,
           "h": 0.741,
-          "start": 5.6,
+          "start": 5.8,
           "glow": "#ff6b6b"
         },
         {
@@ -678,8 +746,8 @@
           "asset": "tt_fox",
           "x": 0.135,
           "y": 0.5,
-          "h": 0.22,
-          "speed": 140,
+          "h": 0.2,
+          "speed": 150,
           "start": 25,
           "dir": 1,
           "platform": {
@@ -689,16 +757,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 0.3,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 0.6,
+              "o": 1
+            },
+            {
+              "t": 0.3,
+              "y": 0.53
             },
             {
               "t": 0.6499999999999999,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.5,
+              "ease": "out"
             }
           ]
         },
@@ -708,7 +784,7 @@
           "x": 0.378,
           "y": 0.5,
           "h": 0.22,
-          "speed": 140,
+          "speed": 150,
           "start": 65,
           "dir": -1,
           "platform": {
@@ -718,16 +794,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 0.42,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 0.72,
+              "o": 1
+            },
+            {
+              "t": 0.42,
+              "y": 0.53
             },
             {
               "t": 0.77,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.5,
+              "ease": "out"
             }
           ]
         },
@@ -737,7 +821,7 @@
           "x": 0.622,
           "y": 0.5,
           "h": 0.22,
-          "speed": 140,
+          "speed": 150,
           "start": 105,
           "dir": 1,
           "platform": {
@@ -747,16 +831,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 0.54,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 0.8400000000000001,
+              "o": 1
+            },
+            {
+              "t": 0.54,
+              "y": 0.53
             },
             {
               "t": 0.89,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.5,
+              "ease": "out"
             }
           ]
         },
@@ -766,7 +858,7 @@
           "x": 0.865,
           "y": 0.5,
           "h": 0.22,
-          "speed": 140,
+          "speed": 150,
           "start": 145,
           "dir": -1,
           "platform": {
@@ -776,16 +868,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 0.6599999999999999,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 0.96,
+              "o": 1
+            },
+            {
+              "t": 0.6599999999999999,
+              "y": 0.53
             },
             {
               "t": 1.0099999999999998,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.5,
+              "ease": "out"
             }
           ]
         },
@@ -795,7 +895,7 @@
           "x": 0.135,
           "y": 0.8400000000000001,
           "h": 0.22,
-          "speed": 140,
+          "speed": 150,
           "start": 185,
           "dir": 1,
           "platform": {
@@ -805,16 +905,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 0.78,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 1.08,
+              "o": 1
+            },
+            {
+              "t": 0.78,
+              "y": 0.8700000000000001
             },
             {
               "t": 1.13,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.8400000000000001,
+              "ease": "out"
             }
           ]
         },
@@ -824,7 +932,7 @@
           "x": 0.378,
           "y": 0.8400000000000001,
           "h": 0.22,
-          "speed": 140,
+          "speed": 150,
           "start": 225,
           "dir": -1,
           "platform": {
@@ -834,16 +942,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 0.8999999999999999,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 1.2,
+              "o": 1
+            },
+            {
+              "t": 0.8999999999999999,
+              "y": 0.8700000000000001
             },
             {
               "t": 1.25,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.8400000000000001,
+              "ease": "out"
             }
           ]
         },
@@ -853,7 +969,7 @@
           "x": 0.622,
           "y": 0.8400000000000001,
           "h": 0.22,
-          "speed": 140,
+          "speed": 150,
           "start": 265,
           "dir": 1,
           "platform": {
@@ -863,16 +979,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 1.02,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 1.32,
+              "o": 1
+            },
+            {
+              "t": 1.02,
+              "y": 0.8700000000000001
             },
             {
               "t": 1.37,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.8400000000000001,
+              "ease": "out"
             }
           ]
         },
@@ -881,8 +1005,8 @@
           "asset": "tt_elephant",
           "x": 0.865,
           "y": 0.8400000000000001,
-          "h": 0.22,
-          "speed": 140,
+          "h": 0.165,
+          "speed": 150,
           "start": 305,
           "dir": -1,
           "platform": {
@@ -892,16 +1016,24 @@
           "track": [
             {
               "t": 0,
-              "sy": 0.0
+              "o": 0
             },
             {
               "t": 1.14,
-              "sy": 0.0
+              "o": 0
+            },
+            {
+              "t": 1.44,
+              "o": 1
+            },
+            {
+              "t": 1.14,
+              "y": 0.8700000000000001
             },
             {
               "t": 1.4899999999999998,
-              "sy": 1.0,
-              "ease": "settle"
+              "y": 0.8400000000000001,
+              "ease": "out"
             }
           ]
         }
@@ -997,16 +1129,15 @@
           "track": [
             {
               "t": 0,
-              "sy": 0
+              "o": 0
             },
             {
               "t": 0.4,
-              "sy": 0
+              "o": 0
             },
             {
-              "t": 0.8,
-              "sy": 1,
-              "ease": "settle"
+              "t": 0.75,
+              "o": 1
             }
           ]
         },
@@ -1024,16 +1155,15 @@
           "track": [
             {
               "t": 0,
-              "sy": 0
+              "o": 0
             },
             {
               "t": 0.55,
-              "sy": 0
+              "o": 0
             },
             {
-              "t": 0.95,
-              "sy": 1,
-              "ease": "settle"
+              "t": 0.9,
+              "o": 1
             }
           ]
         },
@@ -1052,16 +1182,15 @@
           "track": [
             {
               "t": 0,
-              "sy": 0
+              "o": 0
             },
             {
               "t": 0.7,
-              "sy": 0
+              "o": 0
             },
             {
-              "t": 1.1,
-              "sy": 1,
-              "ease": "settle"
+              "t": 1.05,
+              "o": 1
             }
           ]
         }

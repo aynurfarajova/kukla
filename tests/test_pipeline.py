@@ -97,18 +97,18 @@ def test_scene_lint_clean(film):
     assert "ERROR" not in out
 
 
-def test_turntable_asset(film):
+def test_turntable_from_sheet_and_pair(film):
     raw = film / "raw"
-    run("turntable", film, "--name", "tt", "--front", raw / "char_bunny.png", "--back", raw / "char_bunny_blink.png", "--mode", "quarter")
-    cat = json.loads((film / "assets/catalog.json").read_text())["tt"]
-    assert cat["type"] == "turntable" and len(cat["views"]) == 4 and len(cat["dips"]) == 4
-    f = A.load_rgba(film / cat["dir"] / "front.png")[..., 3]
-    b = A.load_rgba(film / cat["dir"] / "back.png")[..., 3]
-    assert f.shape == b.shape                                    # one canvas: the puppet never jumps while turning
-    hf, hb = A.anchors(f)["height"], A.anchors(b)["height"]
-    assert abs(hf - hb) <= 3
+    run("turntable", film, "--name", "tt8", "--sheet", raw / "sheet_bunny_act.png", "--order", "0,1,2,3,4,5,2m,1m")
+    cat = json.loads((film / "assets/catalog.json").read_text())["tt8"]
+    assert cat["type"] == "turntable" and len(cat["views"]) == 8
+    assert cat["views"][6] == {"img": "02.png", "mirror": True}
+    sizes = {A.load_rgba(film / cat["dir"] / f"{i:02d}.png").shape for i in range(8)}
+    assert len(sizes) == 1                                       # one canvas: the puppet never jumps while turning
+    run("turntable", film, "--name", "tt2", "--front", raw / "char_bunny.png", "--back", raw / "char_bunny_blink.png")
+    assert len(json.loads((film / "assets/catalog.json").read_text())["tt2"]["views"]) == 2
 
 
 def test_back_template_in_every_style():
     for st in P.styles():
-        assert "back" in st["templates"] and "{view}" in st["templates"]["character"]
+        assert {"back", "turnaround"} <= set(st["templates"]) and "{view}" in st["templates"]["character"]

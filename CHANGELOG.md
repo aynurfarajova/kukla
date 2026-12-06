@@ -3,14 +3,19 @@
 ## 0.2.0 (2026-12-06)
 
 - New style pack: **wooden** (hand-carved toy puppets, ball joints on pegs, painted details, workshop light preset).
-- **Turntables:** `kukla.py turntable` turns a front and a back photo into a puppet that spins on a little platform
-  (`turntable` layer). Quarter mode gets four views from a 3/4 pair by mirroring. New prompt kind `back` in every style.
+- **Turntables:** `kukla.py turntable` turns an 8-view turnaround sheet (new prompt kind `turnaround`) into a puppet
+  that turns on a little platform (`turntable` layer); `--order` fixes the model's view order and mirrors a missing side.
+  A front/back pair (`back` prompt kind) still works for a quick flip.
+- **No stretching:** puppets are never scaled non-uniformly. Styles default to no breathing scale; pop-ups rise instead
+  of scaling; turntables swap real drawings.
+- `slice --anchor body` for walk cycles (the body stays steady, the legs move).
+- Matting: when ISNet misses a dark, low-contrast body, the colour key is merged in so the puppet is never cut in half.
 - Character prompts take a `--view` (straight front for turntable characters; 3/4 stays the default).
 - Promo layers: `backdrop` (dark gradient, drifting grid, light bloom) and `video` (a finished film in a framed panel).
 - Text layers: `weight`, `glow`, `out`, and `chip` pills for stat lines.
 - Lint judges holds only inside a layer's `show` window and knows the new layer kinds.
-- Examples: the paper fox now leaves home and walks into the forest (3 new images); new wooden bear, clay penguin and
-  an eight-character turntable line-up; the promo cut shows all of them on a dark backdrop. The patchwork bear demo was removed.
+- Examples: the paper fox now leaves home and walks into the forest with a real 8-pose walk; new wooden bear, clay penguin and
+  an eight-character turntable line-up; the promo cut shows all of them on a dark backdrop, all at 4:5 (the felt film re-framed from its own images). The patchwork bear demo was removed.
 
 ## 0.1.1 (2026-12-05)
 

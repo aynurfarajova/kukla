@@ -21,7 +21,8 @@
     "fx": "Sprite sheet of small handmade effect elements: {subject}, made of {material}. {n} separate pieces in a strict grid of {rows} rows by {cols} columns, each centred in its own cell, nothing touching. Plain flat medium grey seamless background (#8a8a8a), even light, no text.",
     "texture": "Extreme macro photograph filling the whole frame edge to edge: {subject}. Seamless, evenly lit, no objects, no text.",
     "set_variant": "Edit the reference image: {change}. Keep everything else exactly the same: same miniature set, same framing and camera, same props and materials, same overall lighting apart from what the change adds. No characters, no text.",
-    "back": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: {view}. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. {camera}. One character only, no text."
+    "back": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: {view}. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. {camera}. One character only, no text.",
+    "turnaround": "Turntable character sheet of the exact same puppet as in the reference image: {subject}. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. {camera}."
   },
   "light": {
     "night": "cool moonlit blue ambient light only, no lamps or glowing windows, soft rim light, gentle haze",
@@ -45,7 +46,7 @@
   "motion": {
     "on": 2,
     "boil_px": 0.5,
-    "breathe": 0.012,
+    "breathe": 0,
     "idle_sway_deg": 0,
     "settle": 0.18
   },

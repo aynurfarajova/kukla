@@ -44,6 +44,6 @@ one (`--neutral 0`); its height defines `h` for every cell.
 
 ## Timing
 
-A beat is 1-1.5 s; hold no pose longer than ~2 s without a local motion (blink, ear flick, breathing is not enough alone).
+A beat is 1-1.5 s; hold no pose longer than ~2 s without a local motion (blink, ear flick, a small step or look).
 Anticipation: a small opposite move 2-4 drawings before a big one. Settle: `"ease": "settle"` on the arriving key.
 Leave 0.3 s of stillness before a twist and land the twist on a music accent.

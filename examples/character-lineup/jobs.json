@@ -64,163 +64,187 @@
     "cost": 0.0396
   },
   {
-    "id": "back_robot",
-    "kind": "back",
+    "id": "turn_fox",
+    "kind": "turnaround",
     "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting. One character only, no text.",
-    "refs": [
-      "raw/char_robot.png"
-    ],
-    "params": {
-      "resolution": "1K",
-      "output_format": "png",
-      "aspect_ratio": "auto"
-    },
-    "out": "raw/back_robot.png",
-    "meta": {
-      "turntable": "back"
-    },
-    "status": "done",
-    "cost": 0.0415
-  },
-  {
-    "id": "back_chick",
-    "kind": "back",
-    "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop textile miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
-    "refs": [
-      "raw/char_chick.png"
-    ],
-    "params": {
-      "resolution": "1K",
-      "output_format": "png",
-      "aspect_ratio": "auto"
-    },
-    "out": "raw/back_chick.png",
-    "meta": {
-      "turntable": "back"
-    },
-    "status": "done",
-    "cost": 0.0415
-  },
-  {
-    "id": "back_duck",
-    "kind": "back",
-    "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
-    "refs": [
-      "raw/char_duck.png"
-    ],
-    "params": {
-      "resolution": "1K",
-      "output_format": "png",
-      "aspect_ratio": "auto"
-    },
-    "out": "raw/back_duck.png",
-    "meta": {
-      "turntable": "back"
-    },
-    "status": "done",
-    "cost": 0.0415
-  },
-  {
-    "id": "back_elephant",
-    "kind": "back",
-    "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
-    "refs": [
-      "raw/char_elephant.png"
-    ],
-    "params": {
-      "resolution": "1K",
-      "output_format": "png",
-      "aspect_ratio": "auto"
-    },
-    "out": "raw/back_elephant.png",
-    "meta": {
-      "turntable": "back"
-    },
-    "status": "done",
-    "cost": 0.0415
-  },
-  {
-    "id": "back_fox",
-    "kind": "back",
-    "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the paper fox puppet. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting.",
     "refs": [
       "raw/char_fox.png"
     ],
     "params": {
-      "resolution": "1K",
+      "resolution": "2K",
       "output_format": "png",
-      "aspect_ratio": "auto"
+      "aspect_ratio": "16:9"
     },
-    "out": "raw/back_fox.png",
+    "out": "raw/turn_fox.png",
     "meta": {
-      "turntable": "back"
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
     },
     "status": "done",
-    "cost": 0.0415
+    "cost": 0.0613
   },
   {
-    "id": "back_bunny",
-    "kind": "back",
+    "id": "turn_bunny",
+    "kind": "turnaround",
     "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the white felt bunny puppet with the red knitted scarf and the small orange paper lantern. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting.",
     "refs": [
       "raw/char_bunny.png"
     ],
     "params": {
-      "resolution": "1K",
+      "resolution": "2K",
       "output_format": "png",
-      "aspect_ratio": "auto"
+      "aspect_ratio": "16:9"
     },
-    "out": "raw/back_bunny.png",
+    "out": "raw/turn_bunny.png",
     "meta": {
-      "turntable": "back"
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
     },
     "status": "done",
-    "cost": 0.0415
+    "cost": 0.0613
   },
   {
-    "id": "back_wbear",
-    "kind": "back",
+    "id": "turn_wbear",
+    "kind": "turnaround",
     "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the wooden toy bear puppet. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting.",
     "refs": [
       "raw/char_wbear.png"
     ],
     "params": {
-      "resolution": "1K",
+      "resolution": "2K",
       "output_format": "png",
-      "aspect_ratio": "auto"
+      "aspect_ratio": "16:9"
     },
-    "out": "raw/back_wbear.png",
+    "out": "raw/turn_wbear.png",
     "meta": {
-      "turntable": "back"
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
     },
     "status": "done",
-    "cost": 0.0415
+    "cost": 0.0613
   },
   {
-    "id": "back_peng",
-    "kind": "back",
+    "id": "turn_penguin",
+    "kind": "turnaround",
     "model": "edit",
-    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the clay baby penguin puppet with the mint knitted beanie. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting.",
     "refs": [
       "raw/char_penguin.png"
     ],
     "params": {
-      "resolution": "1K",
+      "resolution": "2K",
       "output_format": "png",
-      "aspect_ratio": "auto"
+      "aspect_ratio": "16:9"
     },
-    "out": "raw/back_peng.png",
+    "out": "raw/turn_penguin.png",
     "meta": {
-      "turntable": "back"
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
     },
     "status": "done",
-    "cost": 0.0415
+    "cost": 0.0613
+  },
+  {
+    "id": "turn_robot",
+    "kind": "turnaround",
+    "model": "edit",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the cardboard robot puppet. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting.",
+    "refs": [
+      "raw/char_robot.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/turn_robot.png",
+    "meta": {
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
+    },
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "turn_chick",
+    "kind": "turnaround",
+    "model": "edit",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the round patchwork chick puppet. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Macro photograph of a real tabletop textile miniature, 50mm macro lens, shallow depth of field, soft photographic lighting.",
+    "refs": [
+      "raw/char_chick.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/turn_chick.png",
+    "meta": {
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
+    },
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "turn_duck",
+    "kind": "turnaround",
+    "model": "edit",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the felt duckling puppet with the blue knitted hat. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting.",
+    "refs": [
+      "raw/char_duck.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/turn_duck.png",
+    "meta": {
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
+    },
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "turn_elephant",
+    "kind": "turnaround",
+    "model": "edit",
+    "prompt": "Turntable character sheet of the exact same puppet as in the reference image: the wooden pull-toy elephant on wheels. Same materials, colours, proportions, size and neutral standing pose in every view, as if the puppet stands on a turntable and turns to its own left by 45 degrees between views. 8 views in a strict grid of 2 rows by 4 columns, left to right, top to bottom: (1) front view facing the camera, (2) three-quarter view facing screen-left, (3) full side profile facing screen-left, (4) back three-quarter view turned away toward screen-left, (5) back view, (6) back three-quarter view turned away toward screen-right, (7) full side profile facing screen-right, (8) three-quarter view facing screen-right. Every view the same height and scale, centred in its own equal cell with wide empty space between cells, feet on the same baseline, nothing touching or overlapping. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting.",
+    "refs": [
+      "raw/char_elephant.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/turn_elephant.png",
+    "meta": {
+      "rows": 2,
+      "cols": 4,
+      "n": 8,
+      "turntable": true
+    },
+    "status": "done",
+    "cost": 0.0613
   }
 ]
