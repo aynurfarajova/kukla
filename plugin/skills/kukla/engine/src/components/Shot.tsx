@@ -5,6 +5,8 @@ import {ease, keyed, noise1, rnd, stepped} from '../lib';
 import type {BgLayer, Cam, GlowLayer, Layer, Shot as ShotT, SpritesAsset, SpritesLayer} from '../types';
 import {Actor} from './Actor';
 import {TextView} from './Text';
+import {Turntable} from './Turntable';
+import {Backdrop, VideoPanel} from './Panel';
 
 const parallax = (depth: number | undefined) => 0.82 + 0.36 * (depth ?? 0.5);   // far layers move less
 
@@ -107,6 +109,9 @@ export const ShotView: React.FC<{shot: ShotT; index: number}> = ({shot, index}) 
           case 'prop': return wrap(l, i, <Actor l={l} t={t} step={step} seed={seed} />);
           case 'sprites': return wrap(l, i, <Sprites l={l} t={t} seed={seed} />);
           case 'glow': return wrap(l, i, <Glow l={l} t={t} />);
+          case 'backdrop': return <AbsoluteFill key={i}><Backdrop l={l} t={t} /></AbsoluteFill>;
+          case 'video': return <AbsoluteFill key={i}><VideoPanel l={l} t={t} /></AbsoluteFill>;
+          case 'turntable': return wrap(l, i, <Turntable l={l} t={t} />);
           case 'text': return <AbsoluteFill key={i}><TextView l={l} t={t} /></AbsoluteFill>;
           default: return null;
         }

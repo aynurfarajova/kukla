@@ -1,0 +1,226 @@
+[
+  {
+    "id": "char_robot",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single a small cute robot puppet built from folded corrugated cardboard boxes, a square head with two round porthole eyes and a happy cut-out smile, rosy paper cheeks, a bendy antenna topped with a little red paper heart, colourful paper buttons and a tiny dial on its chest, stubby box arms and legs, made of layered handmade cut paper and thin cardstock, crisp hand-cut edges with tiny irregularities, visible paper fibre grain, subtle folds and scored creases, matte paper, layers separated by small gaps casting soft shadows. Full body, standing upright, straight-on front view facing the camera, symmetrical, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_robot.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0396
+  },
+  {
+    "id": "char_chick",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single a round chubby baby chick puppet sewn from soft yellow gingham and cream floral cotton, two black button eyes, a tiny embroidered smile, small orange felt beak and feet, little felt wing patches, a curly fabric sprout on top of its head, made of handmade patchwork fabric: small sewn panels of cotton in mixed prints (gingham, tiny florals, polka dots, ticking stripes) joined with visible hand running stitches in contrasting thread, soft stuffed padding, slightly puckered seams, frayed raw edges here and there, button and felt appliqué details, matte woven textile texture. Full body, standing upright, straight-on front view facing the camera, symmetrical, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop textile miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_chick.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0396
+  },
+  {
+    "id": "char_duck",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single a small chubby felted duckling puppet in soft butter-yellow wool, an orange felt beak and feet, tiny black bead eyes, rosy cheeks, wearing a little sky-blue knitted rain hat, made of handmade needle-felted wool, densely felted with visible individual wool fibres and a soft fuzzy halo along every edge, slightly irregular hand-shaped forms, tiny felting-needle dimples, matte wool texture, no plastic shine. Full body, standing upright, straight-on front view facing the camera, symmetrical, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_duck.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0396
+  },
+  {
+    "id": "char_elephant",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single a cute wooden pull-toy baby elephant standing on four small wooden wheels, carved from pale maple, big round ears painted pastel blue, a short curled trunk, painted closed happy eyes and rosy cheeks, a little red painted saddle blanket, made of hand-carved wooden toy: sanded beech and maple with visible warm wood grain, rounded soft edges, ball-jointed limbs held by small wooden pegs, details hand-painted in soft matte acrylic, tiny brush marks, slightly worn paint on the edges, satin oil finish. Full body, standing upright, straight-on front view facing the camera, symmetrical, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_elephant.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0396
+  },
+  {
+    "id": "back_robot",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_robot.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_robot.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_chick",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop textile miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_chick.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_chick.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_duck",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_duck.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_duck.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_elephant",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from directly behind. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_elephant.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_elephant.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_fox",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_fox.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_bunny",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_bunny.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_bunny.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_wbear",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_wbear.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_wbear.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  },
+  {
+    "id": "back_peng",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_penguin.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_peng.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  }
+]

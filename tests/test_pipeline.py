@@ -95,3 +95,20 @@ def test_scene_lint_clean(film):
     (film / "scene.json").write_text(json.dumps(sc))
     out = run("lint", film)
     assert "ERROR" not in out
+
+
+def test_turntable_asset(film):
+    raw = film / "raw"
+    run("turntable", film, "--name", "tt", "--front", raw / "char_bunny.png", "--back", raw / "char_bunny_blink.png", "--mode", "quarter")
+    cat = json.loads((film / "assets/catalog.json").read_text())["tt"]
+    assert cat["type"] == "turntable" and len(cat["views"]) == 4 and len(cat["dips"]) == 4
+    f = A.load_rgba(film / cat["dir"] / "front.png")[..., 3]
+    b = A.load_rgba(film / cat["dir"] / "back.png")[..., 3]
+    assert f.shape == b.shape                                    # one canvas: the puppet never jumps while turning
+    hf, hb = A.anchors(f)["height"], A.anchors(b)["height"]
+    assert abs(hf - hb) <= 3
+
+
+def test_back_template_in_every_style():
+    for st in P.styles():
+        assert "back" in st["templates"] and "{view}" in st["templates"]["character"]

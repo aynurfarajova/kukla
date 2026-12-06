@@ -10,7 +10,7 @@
       "name": "kukla",
       "source": "./plugin",
       "description": "Stop-motion puppet films from one line: fal.ai draws, code moves, you approve every cent.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "homepage": "https://github.com/aynurfarajova/kukla",
       "license": "MIT",
       "keywords": [

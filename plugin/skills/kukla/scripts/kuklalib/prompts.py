@@ -28,6 +28,8 @@ def style(sid: str) -> dict:
 def fill(st: dict, kind: str, **slots) -> str:
     tpl = st["templates"][kind]
     base = {"material": st["material"], "camera": st["camera"]}
+    if kind == "character":                      # turntable characters ask for a straight front view
+        base["view"] = "front three-quarter view"
     if "light" in slots and slots["light"] in st.get("light", {}):
         slots["light"] = st["light"][slots["light"]]
     if slots.get("light"):

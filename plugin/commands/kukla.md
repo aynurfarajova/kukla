@@ -1,5 +1,5 @@
 ---
-description: Make a stop-motion puppet film (felt, papercraft, patchwork, clay) from one line, with a cost estimate before any spend
+description: Make a stop-motion puppet film (felt, papercraft, patchwork, clay, wooden toy) from one line, with a cost estimate before any spend
 argument-hint: "<idea> [style] [length] [size]"
 ---
 

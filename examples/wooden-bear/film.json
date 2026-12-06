@@ -1,0 +1,12 @@
+{
+  "name": "kukla_wooden",
+  "style": "wooden",
+  "size": "feed",
+  "aspect": "4:5",
+  "width": 1080,
+  "height": 1350,
+  "duration": 6,
+  "lang": "az",
+  "budget_usd": 0.4,
+  "kukla": "0.1.0"
+}

@@ -12,7 +12,7 @@
     },
     "out": "raw/char_fox.png",
     "meta": {},
-    "status": "recipe",
+    "status": "done",
     "cost": 0.0593
   },
   {
@@ -28,7 +28,7 @@
     },
     "out": "raw/bg_meadow.png",
     "meta": {},
-    "status": "recipe",
+    "status": "done",
     "cost": 0.0593
   },
   {
@@ -50,7 +50,7 @@
       "neutral": 0,
       "poses": []
     },
-    "status": "recipe",
+    "status": "done",
     "cost": 0.0396
   },
   {
@@ -68,7 +68,7 @@
     },
     "out": "raw/blink_fox.png",
     "meta": {},
-    "status": "recipe",
+    "status": "done",
     "cost": 0.0613
   },
   {
@@ -88,7 +88,7 @@
     "meta": {
       "text": "left ear"
     },
-    "status": "recipe",
+    "status": "done",
     "cost": 0.005
   },
   {
@@ -108,7 +108,7 @@
     "meta": {
       "text": "right ear"
     },
-    "status": "recipe",
+    "status": "done",
     "cost": 0.005
   },
   {
@@ -128,7 +128,70 @@
     "meta": {
       "text": "tail"
     },
-    "status": "recipe",
+    "status": "done",
     "cost": 0.005
+  },
+  {
+    "id": "bg_house",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a cosy little paper cottage on the left with a round open front door at ground level and a warm window, a curved paper path leading from the door to the right, paper flowers and grass tufts, rolling paper hills behind. Every element made of layered handmade cut paper and thin cardstock, crisp hand-cut edges with tiny irregularities, visible paper fibre grain, subtle folds and scored creases, matte paper, layers separated by small gaps casting soft shadows. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Low warm golden-hour sun from the side, long soft shadows, warm highlights and cool shadows. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting, cinematic composition, 4:5 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "4:5"
+    },
+    "out": "raw/bg_house.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_forest",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a pop-up paper forest path seen from the side: layered paper trees in greens and autumn oranges, mushrooms and ferns in the foreground, a winding paper path crossing the frame from left to right, soft paper clouds above. Every element made of layered handmade cut paper and thin cardstock, crisp hand-cut edges with tiny irregularities, visible paper fibre grain, subtle folds and scored creases, matte paper, layers separated by small gaps casting soft shadows. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Low warm golden-hour sun from the side, long soft shadows, warm highlights and cool shadows. Photograph of a real tabletop paper miniature, 50mm lens, shallow depth of field, soft photographic lighting, cinematic composition, 4:5 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "4:5"
+    },
+    "out": "raw/bg_forest.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0593
+  },
+  {
+    "id": "sheet_fox_walk",
+    "kind": "sheet",
+    "model": "edit",
+    "prompt": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: the paper fox puppet, seen from the side, facing right. Same materials, colours, proportions and size in every pose. 6 poses arranged in a strict grid of 2 rows by 3 columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: (1) walking, left front paw forward, tail up; (2) walking, paws together mid-step; (3) walking, right front paw forward, tail up; (4) walking, paws passing, body slightly lower; (5) standing still, head tilted up sniffing the air, eyes closed happily; (6) sitting down, looking toward the viewer with a big smile. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
+    "refs": [
+      "raw/char_fox.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/sheet_fox_walk.png",
+    "meta": {
+      "rows": 2,
+      "cols": 3,
+      "n": 6,
+      "neutral": 0,
+      "poses": [
+        "walking, left front paw forward, tail up",
+        "walking, paws together mid-step",
+        "walking, right front paw forward, tail up",
+        "walking, paws passing, body slightly lower",
+        "standing still, head tilted up sniffing the air, eyes closed happily",
+        "sitting down, looking toward the viewer with a big smile"
+      ]
+    },
+    "status": "done",
+    "cost": 0.0613
   }
 ]

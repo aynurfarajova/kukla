@@ -1,0 +1,143 @@
+[
+  {
+    "id": "char_wbear",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single a small chubby wooden toy bear puppet with a big round head, round ears, ball-jointed arms and legs on visible wooden pegs, honey-coloured beech body, a darker walnut muzzle, two shiny painted black dot eyes with tiny white highlights, painted rosy cheeks, a small painted blue bow tie and a tiny heart carved on its tummy, smiling, made of hand-carved wooden toy: sanded beech and maple with visible warm wood grain, rounded soft edges, ball-jointed limbs held by small wooden pegs, details hand-painted in soft matte acrylic, tiny brush marks, slightly worn paint on the edges, satin oil finish. Full body, standing upright, front three-quarter view, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_wbear.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_workshop",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a tiny carpenter's workshop corner: a sturdy wooden workbench top in the foreground where a toy can stand, hand tools hanging on a pegboard, curly wood shavings, small jars of paint and brushes, a little window with sunlight streaming in. Every element made of hand-carved wooden toy: sanded beech and maple with visible warm wood grain, rounded soft edges, ball-jointed limbs held by small wooden pegs, details hand-painted in soft matte acrylic, tiny brush marks, slightly worn paint on the edges, satin oil finish. Built as a real handmade wooden tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Warm late-afternoon sunlight through a small workshop window, dust motes in the light beam, soft warm bounce from the wood. Macro photograph of a real tabletop wooden miniature, 50mm macro lens, shallow depth of field, soft photographic lighting, cinematic composition, 4:5 frame. No characters, no animals, no people, no text, no logos.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "4:5"
+    },
+    "out": "raw/bg_workshop.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0593
+  },
+  {
+    "id": "sheet_wbear",
+    "kind": "sheet",
+    "model": "edit",
+    "prompt": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: the wooden toy bear puppet. Same materials, colours, proportions and size in every pose. 6 poses arranged in a strict grid of 2 rows by 3 columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: (1) sitting on the floor with legs stretched out, sleepy; (2) standing up, stretching both arms up high, yawning; (3) standing neutral, smiling; (4) mid-hop, both feet off the ground, arms out; (5) landing with knees bent, arms out for balance; (6) bowing politely, one arm across the tummy. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
+    "refs": [
+      "raw/char_wbear.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/sheet_wbear.png",
+    "meta": {
+      "rows": 2,
+      "cols": 3,
+      "n": 6,
+      "neutral": 0,
+      "poses": [
+        "sitting on the floor with legs stretched out, sleepy",
+        "standing up, stretching both arms up high, yawning",
+        "standing neutral, smiling",
+        "mid-hop, both feet off the ground, arms out",
+        "landing with knees bent, arms out for balance",
+        "bowing politely, one arm across the tummy"
+      ]
+    },
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "blink_wbear",
+    "kind": "variant",
+    "model": "edit",
+    "prompt": "Edit the reference image: the bear's painted eyes are closed, painted as two small happy curved lines, nothing else changes. Keep everything else exactly the same: same puppet, same pose, same framing, same position, same scale, same lighting, same plain grey background.",
+    "refs": [
+      "raw/char_wbear.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/blink_wbear.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "seg_wbear_arm_l",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_wbear.png"
+    ],
+    "params": {
+      "prompt": "left arm",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_wbear_arm_l.png",
+    "meta": {
+      "text": "left arm"
+    },
+    "status": "done",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_wbear_arm_r",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_wbear.png"
+    ],
+    "params": {
+      "prompt": "right arm",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_wbear_arm_r.png",
+    "meta": {
+      "text": "right arm"
+    },
+    "status": "done",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_wbear_ear_l",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_wbear.png"
+    ],
+    "params": {
+      "prompt": "left ear",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_wbear_ear_l.png",
+    "meta": {
+      "text": "left ear"
+    },
+    "status": "done",
+    "cost": 0.005
+  }
+]

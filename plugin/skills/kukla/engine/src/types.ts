@@ -10,7 +10,8 @@ export type RigAsset = {
 };
 export type ImageAsset = {type: 'image'; src: string; depth?: string};
 export type SpritesAsset = {type: 'sprites'; dir: string; cells: string[]};
-export type Asset = CellsAsset | RigAsset | ImageAsset | SpritesAsset;
+export type TurntableAsset = {type: 'turntable'; dir: string; views: {img: string; mirror?: boolean}[]; dips: number[]; size: [number, number]; anchor: [number, number]; ref_h: number; mode?: string};
+export type Asset = CellsAsset | RigAsset | ImageAsset | SpritesAsset | TurntableAsset;
 
 export type RigMotion = {wave?: [number, number, number]; keys?: {t: number; a: number; ease?: Ease}[]};
 
@@ -35,9 +36,15 @@ export type SpritesLayer = {
   cycle_fps?: number; dir?: 1 | -1; band?: [number, number]; show?: [number, number];
 };
 export type GlowLayer = {kind: 'glow'; x: number; y: number; r: number; color: string; flicker?: number; depth?: number; strength?: number; track?: Key[]; show?: [number, number]};
-export type TextLine = {text: string; t: number; color?: string; size?: number; highlight?: string[]; accent?: string};
-export type TextLayer = {kind: 'text'; lines: TextLine[]; x?: number; y: number; font?: string; align?: 'center' | 'left'; wps?: number; width?: number; color?: string; lineGap?: number; depth?: number; show?: [number, number]};
-export type Layer = ActorLayer | BgLayer | PropLayer | SpritesLayer | GlowLayer | TextLayer;
+export type TextLine = {text: string; t: number; color?: string; size?: number; highlight?: string[]; accent?: string; chip?: string; t1?: number};
+export type TextLayer = {kind: 'text'; lines: TextLine[]; x?: number; y: number; font?: string; align?: 'center' | 'left'; wps?: number; width?: number; color?: string; lineGap?: number; depth?: number; show?: [number, number]; weight?: number; glow?: string; out?: number};
+export type TurntableLayer = {
+  kind: 'turntable'; asset: string; x: number; y: number; h: number; speed?: number; start?: number; dir?: 1 | -1; from?: number;
+  platform?: false | {color?: string; rim?: string; glow?: string; rx?: number}; track?: Key[]; depth?: number; show?: [number, number];
+};
+export type BackdropLayer = {kind: 'backdrop'; colors?: [string, string]; glow?: string; grid?: number; cell?: number; drift?: number; show?: [number, number]};
+export type VideoLayer = {kind: 'video'; src: string; x: number; y: number; w: number; h: number; start?: number; radius?: number; glow?: string; track?: Key[]; show?: [number, number]};
+export type Layer = ActorLayer | BgLayer | PropLayer | SpritesLayer | GlowLayer | TextLayer | TurntableLayer | BackdropLayer | VideoLayer;
 
 export type Cam = {x: number; y: number; zoom: number; rot?: number};
 export type Transition = {kind: 'cut' | 'dissolve' | 'blob_wipe'; dur?: number; asset?: string; from?: 'tl' | 'tr' | 'bl' | 'br' | 'l' | 'r'};

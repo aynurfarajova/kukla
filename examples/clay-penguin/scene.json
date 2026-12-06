@@ -1,0 +1,386 @@
+{
+  "film": {
+    "name": "kukla_clay",
+    "fps": 24,
+    "on": 2,
+    "width": 1080,
+    "height": 1350,
+    "style": "clay",
+    "safe": "none",
+    "boil_px": 0.7,
+    "breathe": 0.01
+  },
+  "assets": {
+    "peng_act": {
+      "type": "cells",
+      "dir": "assets/cells/peng_act",
+      "cells": [
+        "00.png",
+        "01.png",
+        "02.png",
+        "03.png",
+        "04.png",
+        "05.png"
+      ],
+      "size": [
+        472,
+        604
+      ],
+      "anchor": [
+        216,
+        592
+      ],
+      "ref_h": 572
+    },
+    "peng": {
+      "type": "rig",
+      "dir": "assets/rigs/peng",
+      "base": "body.png",
+      "size": [
+        1792,
+        2400
+      ],
+      "foot": [
+        883.0,
+        1996.0
+      ],
+      "height": 1564,
+      "parts": [
+        {
+          "id": "fl_l",
+          "img": "fl_l.png",
+          "x": 1141,
+          "y": 1317,
+          "pivot": [
+            1180.3,
+            1459.3
+          ],
+          "z": "front",
+          "fill_px": 14019
+        },
+        {
+          "id": "fl_r",
+          "img": "fl_r.png",
+          "x": 406,
+          "y": 1336,
+          "pivot": [
+            635.9,
+            1511.1
+          ],
+          "z": "front",
+          "fill_px": 26810
+        }
+      ],
+      "overlays": {
+        "blink": {
+          "img": "ov_blink.png",
+          "x": 639,
+          "y": 933
+        }
+      }
+    },
+    "snow": {
+      "type": "image",
+      "src": "assets/bg/snow.jpg"
+    }
+  },
+  "shots": [
+    {
+      "id": "ice",
+      "dur": 6.0,
+      "camera": {
+        "from": {
+          "x": 0.47,
+          "y": 0.52,
+          "zoom": 1.02
+        },
+        "to": {
+          "x": 0.55,
+          "y": 0.54,
+          "zoom": 1.1
+        },
+        "ease": "inOut"
+      },
+      "layers": [
+        {
+          "kind": "bg",
+          "asset": "snow",
+          "depth": 0,
+          "overscan": 1.14
+        },
+        {
+          "kind": "glow",
+          "x": 0.8,
+          "y": 0.42,
+          "r": 0.2,
+          "color": "#fff0c8",
+          "strength": 0.4,
+          "depth": 0.1
+        },
+        {
+          "kind": "sprites",
+          "count": 34,
+          "motion": "fall",
+          "speed": 0.07,
+          "size": [
+            0.005,
+            0.014
+          ],
+          "color": "#ffffff",
+          "opacity": 0.9,
+          "depth": 0.4,
+          "seed": 5,
+          "wind": 0.01
+        },
+        {
+          "kind": "actor",
+          "asset": "peng_act",
+          "x": 0.12,
+          "y": 0.8,
+          "h": 0.29,
+          "depth": 0.6,
+          "show": [
+            0,
+            3.3
+          ],
+          "cells": [
+            {
+              "t": 0,
+              "cell": 0
+            },
+            {
+              "t": 1.6,
+              "cell": 2
+            },
+            {
+              "t": 2.5,
+              "cell": 3
+            }
+          ],
+          "cycle": {
+            "cells": [
+              0,
+              1
+            ],
+            "fps": 5,
+            "from": 0,
+            "to": 1.6
+          },
+          "track": [
+            {
+              "t": 0,
+              "x": 0.12
+            },
+            {
+              "t": 1.6,
+              "x": 0.38,
+              "ease": "linear"
+            },
+            {
+              "t": 2.5,
+              "x": 0.62,
+              "ease": "out"
+            },
+            {
+              "t": 1.6,
+              "y": 0.8
+            },
+            {
+              "t": 1.7,
+              "y": 0.812
+            },
+            {
+              "t": 2.5,
+              "y": 0.8
+            },
+            {
+              "t": 2.6,
+              "y": 0.8
+            },
+            {
+              "t": 2.8,
+              "y": 0.75,
+              "ease": "out"
+            },
+            {
+              "t": 3.0,
+              "y": 0.8,
+              "ease": "in"
+            },
+            {
+              "t": 3.0,
+              "sy": 0.9
+            },
+            {
+              "t": 3.2,
+              "sy": 1.0,
+              "ease": "settle"
+            },
+            {
+              "t": 0,
+              "rot": 4
+            },
+            {
+              "t": 0.2,
+              "rot": -4
+            },
+            {
+              "t": 0.4,
+              "rot": 4
+            },
+            {
+              "t": 0.6,
+              "rot": -4
+            },
+            {
+              "t": 0.8,
+              "rot": 4
+            },
+            {
+              "t": 1.0,
+              "rot": -4
+            },
+            {
+              "t": 1.2,
+              "rot": 4
+            },
+            {
+              "t": 1.4,
+              "rot": -4
+            },
+            {
+              "t": 1.55,
+              "rot": 0
+            }
+          ],
+          "idle": {
+            "breathe": 0.012
+          }
+        },
+        {
+          "kind": "actor",
+          "asset": "peng_act",
+          "x": 0.62,
+          "y": 0.8,
+          "h": 0.29,
+          "depth": 0.6,
+          "show": [
+            3.3,
+            3.9
+          ],
+          "cells": [
+            {
+              "t": 3.3,
+              "cell": 4
+            }
+          ],
+          "idle": {
+            "breathe": 0.012
+          }
+        },
+        {
+          "kind": "actor",
+          "asset": "peng",
+          "x": 0.62,
+          "y": 0.8,
+          "h": 0.29,
+          "depth": 0.6,
+          "show": [
+            3.9,
+            4.6
+          ],
+          "rig": {
+            "fl_r": {
+              "keys": [
+                {
+                  "t": 3.9,
+                  "a": 0
+                },
+                {
+                  "t": 4.05,
+                  "a": 35,
+                  "ease": "settle"
+                },
+                {
+                  "t": 4.25,
+                  "a": 15
+                },
+                {
+                  "t": 4.45,
+                  "a": 35
+                },
+                {
+                  "t": 4.6,
+                  "a": 0
+                }
+              ]
+            }
+          },
+          "overlays": {
+            "blink": {
+              "times": [
+                4.15
+              ],
+              "dur": 0.17
+            }
+          },
+          "idle": {
+            "breathe": 0.012
+          }
+        },
+        {
+          "kind": "actor",
+          "asset": "peng_act",
+          "x": 0.62,
+          "y": 0.8,
+          "h": 0.29,
+          "depth": 0.6,
+          "show": [
+            4.6,
+            6.1
+          ],
+          "cells": [
+            {
+              "t": 4.6,
+              "cell": 5
+            }
+          ],
+          "idle": {
+            "breathe": 0.014
+          },
+          "track": [
+            {
+              "t": 4.6,
+              "sy": 0.94
+            },
+            {
+              "t": 4.8,
+              "sy": 1.0,
+              "ease": "settle"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "grade": {
+    "tint": "#2a1a10",
+    "tint_amount": 0.03,
+    "vignette": 0.28,
+    "grain": 0.025,
+    "bloom": 0.15
+  },
+  "shadow": {
+    "kind": "contact",
+    "strength": 0.45,
+    "width": 0.75
+  },
+  "caption_style": {
+    "font": "Montserrat",
+    "weight": 800,
+    "size": 0.045,
+    "color": "#fff8ee",
+    "stroke": "#1b2238"
+  },
+  "captions": []
+}

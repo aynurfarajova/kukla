@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import numpy as np
 import os
 import shutil
 import subprocess
@@ -73,12 +74,15 @@ def cmd_init(a):
 def cmd_prompt(a):
     film = Path(a.film)
     fj = film_json(film)
-    st = P.style(fj["style"])
+    st = P.style(a.style or fj["style"])          # a film may mix styles (a character line-up)
     refs = [r for r in (a.refs or "").split(",") if r]
     slots = {"subject": a.subject, "scene": a.scene, "stage": a.stage, "light": a.light, "view": a.view,
              "change": a.change, "aspect": fj["aspect"]}
     meta = {}
     params = {"resolution": a.res, "output_format": "png"}
+    if a.kind == "back":                          # back view for a code-driven turntable
+        slots["view"] = a.view or "seen from directly behind"
+        meta["turntable"] = "back"
     if a.kind in ("sheet", "closeup", "fx"):
         poses = [p.strip() for p in (a.poses or "").split("|") if p.strip()]
         n = len(poses) or a.n
@@ -90,11 +94,11 @@ def cmd_prompt(a):
         params["aspect_ratio"] = fj["aspect"]
     elif a.kind in ("character", "prop"):
         params["aspect_ratio"] = "3:4" if a.kind == "character" else "1:1"
-    elif a.kind == "variant":
+    elif a.kind in ("variant", "back"):
         params["aspect_ratio"] = "auto"
     elif a.kind == "texture":
         params["aspect_ratio"] = fj["aspect"]
-    if a.kind in ("sheet", "closeup", "variant", "set_variant", "background_view") and not refs:
+    if a.kind in ("sheet", "back", "closeup", "variant", "set_variant", "background_view") and not refs:
         raise SystemExit(f"{a.kind} needs --refs (the character sheet or main background) for consistency")
     text = P.fill(st, a.kind, **{k: v for k, v in slots.items() if v is not None})
     if a.extra:
@@ -271,6 +275,47 @@ def cmd_prop(a):
     register(film, a.name, {"type": "image", "src": str(out.relative_to(film)), "size": [rgba.shape[1], rgba.shape[0]]})
 
 
+def cmd_turntable(a):
+    """Front + back photo of one puppet -> a turntable asset that spins in code (no 3D, no video model).
+    quarter: the front is a 3/4 view, so the spin runs front 3/4 -> mirrored front 3/4 -> back 3/4 -> mirrored back 3/4.
+    front:   a straight front and a straight back, flipped like a card through the side view."""
+    film = Path(a.film)
+    out_dir = film / "assets" / "turntables" / a.name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cells = []
+    for p in (a.front, a.back):
+        rgba, how = A.matte(A.load_rgba(p))
+        x0, y0, x1, y1 = A.bbox_of(rgba[..., 3])
+        cells.append(A.pad(rgba[y0:y1, x0:x1], 6))
+        print(f"{Path(p).name}: {how}")
+    # same height for both views, so the puppet never grows while it turns
+    hf = A.anchors(cells[0][..., 3])["height"]
+    hb = A.anchors(cells[1][..., 3])["height"]
+    if abs(hb - hf) > 2:
+        from PIL import Image
+        k = hf / hb
+        im = Image.fromarray((np.clip(cells[1], 0, 1) * 255).astype(np.uint8), "RGBA")
+        im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+        cells[1] = np.asarray(im).astype(np.float32) / 255
+    pairs = []
+    for c in cells:
+        an = A.anchors(c[..., 3])
+        an["foot"] = [an["center"][0], an["foot"][1]]     # spin about the body's centre line, not the feet
+        pairs.append((c, an))
+    canv, meta = A.normalize_cells(pairs, 0)
+    names = ["front.png", "back.png"]
+    for cv, n in zip(canv, names):
+        A.save_rgba(cv, out_dir / n)
+    if a.mode == "quarter":
+        views = [{"img": "front.png"}, {"img": "front.png", "mirror": True}, {"img": "back.png"}, {"img": "back.png", "mirror": True}]
+        dips = [0.88, 0.5, 0.88, 0.5]
+    else:
+        views = [{"img": "front.png"}, {"img": "back.png"}]
+        dips = [0.2, 0.2]
+    register(film, a.name, {"type": "turntable", "dir": str(out_dir.relative_to(film)), "views": views, "dips": dips,
+                            "size": meta["size"], "anchor": meta["anchor"], "ref_h": meta["ref_h"], "mode": a.mode})
+
+
 def cmd_catalog(a):
     film = Path(a.film)
     cat = json.loads(catalog_path(film).read_text()) if catalog_path(film).exists() else {}
@@ -395,8 +440,8 @@ def main():
 
     p = sub.add_parser("prompt", help="queue one generation job from a style template")
     p.add_argument("film"); p.add_argument("id")
-    p.add_argument("--kind", required=True, choices=["character", "sheet", "closeup", "variant", "set_variant", "background", "background_view", "prop", "fx", "texture"])
-    for k in ("subject", "scene", "stage", "light", "view", "change", "poses", "refs", "extra", "model"):
+    p.add_argument("--kind", required=True, choices=["character", "sheet", "back", "closeup", "variant", "set_variant", "background", "background_view", "prop", "fx", "texture"])
+    for k in ("subject", "scene", "stage", "light", "view", "change", "poses", "refs", "extra", "model", "style"):
         p.add_argument(f"--{k}")
     p.add_argument("--n", type=int, default=4); p.add_argument("--rows", type=int); p.add_argument("--cols", type=int)
     p.add_argument("--neutral", type=int, default=0); p.add_argument("--res", default="2K", choices=["1K", "2K", "4K"])
@@ -424,6 +469,9 @@ def main():
     p.add_argument("--variant", required=True); p.add_argument("--base"); p.add_argument("--box"); p.set_defaults(f=cmd_overlay)
     p = sub.add_parser("bg"); p.add_argument("film"); p.add_argument("src"); p.add_argument("--name", required=True); p.set_defaults(f=cmd_bg)
     p = sub.add_parser("prop"); p.add_argument("film"); p.add_argument("src"); p.add_argument("--name", required=True); p.set_defaults(f=cmd_prop)
+    p = sub.add_parser("turntable", help="front + back view -> a puppet that spins on a turntable, in code")
+    p.add_argument("film"); p.add_argument("--name", required=True); p.add_argument("--front", required=True); p.add_argument("--back", required=True)
+    p.add_argument("--mode", choices=["quarter", "front"], default="front"); p.set_defaults(f=cmd_turntable)
     p = sub.add_parser("catalog", help="copy registered assets into scene.json"); p.add_argument("film"); p.set_defaults(f=cmd_catalog)
     p = sub.add_parser("lint"); p.add_argument("film"); p.set_defaults(f=cmd_lint)
     p = sub.add_parser("sound"); p.add_argument("film"); p.add_argument("--check", action="store_true"); p.add_argument("--file"); p.set_defaults(f=cmd_sound)

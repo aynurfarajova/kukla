@@ -82,9 +82,27 @@ Bigger pieces move faster and blur: they read as near the lens.
 **glow** `{"kind":"glow","x":0.79,"y":0.51,"r":0.09,"color":"#ffb35c","flicker":0.25,"depth":0}`: additive light for
 lanterns, windows, fire. A `track` (x, y, strength) moves it with a puppet's lantern. Give it the same `depth` as the layer it sits on, or it slides off during camera moves.
 
+**turntable** `{"kind":"turntable","asset":"tt_bear","x":0.5,"y":0.86,"h":0.4,"speed":120,"start":20,"dir":1,"platform":{"glow":"#4fd8ff","rx":0.46}}`:
+a puppet spinning on a little platform, made from a front and a back photo. `speed` in degrees per second (stop-motion
+time, so it steps on twos), `start` the angle at t = 0, `dir` 1 or -1, `from` delays the start. `platform: false` hides
+the disc; `rx` is its radius as a share of the puppet height. Track channels: `x`, `y`, `h`, `sy` (pop-up), `o` (opacity).
+Between two views the puppet narrows like a body turning edge-on, then the next drawing replaces it.
+
+**backdrop** `{"kind":"backdrop","colors":["#090b15","#1a1035"],"glow":"#8b6cff","grid":0.05}`: a dark studio
+background for promos: gradient, faint drifting grid (`cell`, `drift`), a slow light bloom and a vignette.
+
+**video** `{"kind":"video","src":"assets/clips/fox.mp4","x":0.5,"y":0.5,"w":0.74,"h":0.741,"start":1.6,"glow":"#ff9a52"}`:
+a finished film in a framed panel (rounded corners, glowing edge) that slides up when the shot starts. `start` = seconds
+into the clip. Use it to show several films in one promo without re-rendering their shots.
+
+Text extras: `weight` (100-900), `glow` (text-shadow colour), `out` (fade the layer out at this time); per line `chip`
+(a pill behind every word: join words with a no-break space `\u00a0` to keep "0 video model" in one pill).
+
 ## Assets (written by the tools)
 
 - `cells`: `{"type":"cells","dir":…,"cells":["00.png",…],"size":[w,h],"anchor":[ax,ay],"ref_h":…}` from `slice`
 - `rig`: `{"type":"rig","dir":…,"base":"body.png","size":…,"foot":…,"height":…,"parts":[{id,img,x,y,pivot,z}],"overlays":{…}}` from `rig` / `overlay`
 - `image`: `{"type":"image","src":…}` from `bg` (backgrounds, textures) or `prop` (with `size`)
 - `sprites`: `{"type":"sprites","dir":…,"cells":[…]}` from `slice --grid`
+- `turntable`: `{"type":"turntable","dir":…,"views":[{"img":"front.png"},{"img":"front.png","mirror":true},…],"dips":[…],"size":…,"anchor":…,"ref_h":…}` from `turntable`
+  (quarter mode: front 3/4 → mirrored front 3/4 → back 3/4 → mirrored back 3/4; front mode: front ↔ back)

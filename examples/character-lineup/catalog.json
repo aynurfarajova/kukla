@@ -1,0 +1,250 @@
+{
+  "tt_fox": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_fox",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "front.png",
+        "mirror": true
+      },
+      {
+        "img": "back.png"
+      },
+      {
+        "img": "back.png",
+        "mirror": true
+      }
+    ],
+    "dips": [
+      0.88,
+      0.5,
+      0.88,
+      0.5
+    ],
+    "size": [
+      1153,
+      1546
+    ],
+    "anchor": [
+      592,
+      1526
+    ],
+    "ref_h": 1512,
+    "mode": "quarter"
+  },
+  "tt_bunny": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_bunny",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "front.png",
+        "mirror": true
+      },
+      {
+        "img": "back.png"
+      },
+      {
+        "img": "back.png",
+        "mirror": true
+      }
+    ],
+    "dips": [
+      0.88,
+      0.5,
+      0.88,
+      0.5
+    ],
+    "size": [
+      1070,
+      1772
+    ],
+    "anchor": [
+      529,
+      1750
+    ],
+    "ref_h": 1730,
+    "mode": "quarter"
+  },
+  "tt_wbear": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_wbear",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "front.png",
+        "mirror": true
+      },
+      {
+        "img": "back.png"
+      },
+      {
+        "img": "back.png",
+        "mirror": true
+      }
+    ],
+    "dips": [
+      0.88,
+      0.5,
+      0.88,
+      0.5
+    ],
+    "size": [
+      1037,
+      1794
+    ],
+    "anchor": [
+      517,
+      1775
+    ],
+    "ref_h": 1760,
+    "mode": "quarter"
+  },
+  "tt_penguin": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_penguin",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "front.png",
+        "mirror": true
+      },
+      {
+        "img": "back.png"
+      },
+      {
+        "img": "back.png",
+        "mirror": true
+      }
+    ],
+    "dips": [
+      0.88,
+      0.5,
+      0.88,
+      0.5
+    ],
+    "size": [
+      1018,
+      1605
+    ],
+    "anchor": [
+      518,
+      1580
+    ],
+    "ref_h": 1564,
+    "mode": "quarter"
+  },
+  "tt_robot": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_robot",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "back.png"
+      }
+    ],
+    "dips": [
+      0.2,
+      0.2
+    ],
+    "size": [
+      485,
+      896
+    ],
+    "anchor": [
+      243,
+      885
+    ],
+    "ref_h": 877,
+    "mode": "front"
+  },
+  "tt_chick": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_chick",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "back.png"
+      }
+    ],
+    "dips": [
+      0.2,
+      0.2
+    ],
+    "size": [
+      619,
+      785
+    ],
+    "anchor": [
+      310,
+      772
+    ],
+    "ref_h": 762,
+    "mode": "front"
+  },
+  "tt_duck": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_duck",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "back.png"
+      }
+    ],
+    "dips": [
+      0.2,
+      0.2
+    ],
+    "size": [
+      565,
+      750
+    ],
+    "anchor": [
+      275,
+      736
+    ],
+    "ref_h": 725,
+    "mode": "front"
+  },
+  "tt_elephant": {
+    "type": "turntable",
+    "dir": "assets/turntables/tt_elephant",
+    "views": [
+      {
+        "img": "front.png"
+      },
+      {
+        "img": "back.png"
+      }
+    ],
+    "dips": [
+      0.2,
+      0.2
+    ],
+    "size": [
+      629,
+      693
+    ],
+    "anchor": [
+      312,
+      680
+    ],
+    "ref_h": 671,
+    "mode": "front"
+  }
+}

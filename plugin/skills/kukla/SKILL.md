@@ -1,6 +1,6 @@
 ---
 name: kukla
-description: Make a short stop-motion puppet film (felt, papercraft, patchwork, clay) from one line - fal.ai draws the puppets and sets, code moves them in Remotion, with a cost estimate and the user's OK before any credit is spent. Use when the user asks for a stop-motion, felt, papercraft or claymation short, reel or animated story, or says "kukla ilə" / "make … with kukla".
+description: Make a short stop-motion puppet film (felt, papercraft, patchwork, clay, wooden toy) from one line - fal.ai draws the puppets and sets, code moves them in Remotion, with a cost estimate and the user's OK before any credit is spent. Use when the user asks for a stop-motion, felt, papercraft or claymation short, reel or animated story, or says "kukla ilə" / "make … with kukla".
 ---
 
 # kukla: stop-motion films, images from fal.ai, motion in code
@@ -56,6 +56,7 @@ If the user said how to proceed (or is away), take the defaults, state them at t
 | 6 | Process: `$K slice` (look at `out/slice_*.jpg`), `$K rig` (parts from masks), `$K overlay` (blink; auto-aligned, auto region), `$K bg`, `$K prop`, `$K slice --grid` for fx sprites; then **always** `$K catalog` again after any re-processing, or scene.json keeps the old asset data | rig.md |
 | 7 | Write `scene.json` shots (layers, tracks, rig motion, overlays, sprites, glows, camera, transitions, captions, end card) | scene-spec.md |
 | 8 | `$K lint` until clean → `$K render <film> --still <t>` at key moments, look → `$K render --preview` → `$K review` (contact, cuts, safe zone, motion stats) → fix → again | quality.md |
+| 6b | Character line-up / turntable (optional): queue a back view per character (`--kind back --refs raw/char.png`, add `--view "seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle"` for a 3/4 character), then `$K turntable <film> --name tt_x --front raw/char.png --back raw/back.png --mode quarter|front`. The spin is code: no 3D model, no video model | scene-spec.md |
 | 9 | Sound: put music/sfx paths in `scene.json` `audio` → `$K sound <film>` → numbers in the report | |
 | 10 | `$K render <film>` (full quality) → `$K review` once more → deliver | |
 
@@ -85,6 +86,10 @@ If the user said how to proceed (or is away), take the defaults, state them at t
   stack the shots; change the aspect with `focus` on sets and remapped `y`/`h` (see scene-spec.md). Zero fal cost.
 - A message card is a `bg` colour + `text` layer (words pop in at reading pace) + the puppets waving; never draw text
   with the image model.
+- A character "turning around" is a `turntable` layer (two photos, spun in code on twos, on a small platform). Use it for
+  line-ups and galleries; a turn inside a story is still a pose-sheet cell.
+- Promo cuts: render each film, then show them as framed `video` panels on a `backdrop`, with the real numbers
+  (images used, spend from the ledger) as text chips. Zero fal cost.
 - Material wipe (`blob_wipe`) with the style's generated texture between places; cuts within a place; dissolve for time.
 
 ## 5. Delivery

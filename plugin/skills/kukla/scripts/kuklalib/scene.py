@@ -62,6 +62,10 @@ def lint(film: Path) -> list[str]:
             for c in a.get("cells", []):
                 if not (d / c).exists():
                     msgs.append(f"ERROR asset {aid}: missing cell {c}")
+            if a["type"] == "turntable":
+                for v in a.get("views", []):
+                    if not (d / v["img"]).exists():
+                        msgs.append(f"ERROR asset {aid}: missing view {v['img']}")
             if a["type"] == "rig":
                 for p in [a["base"]] + [x["img"] for x in a["parts"]] + [o["img"] for o in a.get("overlays", {}).values()]:
                     if not (d / p).exists():
@@ -79,7 +83,7 @@ def lint(film: Path) -> list[str]:
         for l in s["layers"]:
             if l.get("asset") and l["asset"] not in assets:
                 msgs.append(f"ERROR {sid}: unknown asset {l['asset']}")
-            if l["kind"] == "sprites" or l.get("cycle") or l.get("rig") or l.get("idle"):
+            if l["kind"] in ("sprites", "turntable", "video") or l.get("cycle") or l.get("rig") or l.get("idle"):
                 alive = True
         if not alive:
             msgs.append(f"WARN {sid}: nothing moves on its own (add idle breathing, a rig wave, sprites or a cycle)")
@@ -88,7 +92,8 @@ def lint(film: Path) -> list[str]:
             share = hero_px / short
             if share < 0.28 and not l.get("extra"):
                 msgs.append(f"WARN {sid}: actor {l['asset']} is small ({share:.0%} of the short side; aim >= 30%)")
-            ev = [0.0] + events(l) + [s["dur"]]
+            win = l.get("show") or [0.0, s["dur"]]          # judge holds only while the layer is on screen
+            ev = [max(0.0, win[0])] + [e for e in events(l) if win[0] <= e <= win[1]] + [min(s["dur"], win[1])]
             gaps = [b - a for a, b in zip(ev, ev[1:])]
             if gaps and max(gaps) > 2.2:
                 msgs.append(f"WARN {sid}: {l['asset']} has a {max(gaps):.1f}s stretch with no new action; "

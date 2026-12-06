@@ -83,12 +83,41 @@
     "meadow": {
       "type": "image",
       "src": "assets/bg/meadow.jpg"
+    },
+    "fox_walk": {
+      "type": "cells",
+      "dir": "assets/cells/fox_walk",
+      "cells": [
+        "00.png",
+        "01.png",
+        "02.png",
+        "03.png",
+        "04.png",
+        "05.png"
+      ],
+      "size": [
+        541,
+        627
+      ],
+      "anchor": [
+        355,
+        616
+      ],
+      "ref_h": 608
+    },
+    "house": {
+      "type": "image",
+      "src": "assets/bg/house.jpg"
+    },
+    "forest": {
+      "type": "image",
+      "src": "assets/bg/forest.jpg"
     }
   },
   "shots": [
     {
       "id": "popup",
-      "dur": 2.5,
+      "dur": 2.4,
       "camera": {
         "from": {
           "x": 0.5,
@@ -218,6 +247,205 @@
           },
           "idle": {
             "breathe": 0.008
+          }
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "dur": 3.1,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.35
+      },
+      "camera": {
+        "from": {
+          "x": 0.48,
+          "y": 0.5,
+          "zoom": 1.04
+        },
+        "to": {
+          "x": 0.55,
+          "y": 0.5,
+          "zoom": 1.08
+        },
+        "ease": "inOut"
+      },
+      "layers": [
+        {
+          "kind": "bg",
+          "asset": "house",
+          "depth": 0
+        },
+        {
+          "kind": "glow",
+          "x": 0.11,
+          "y": 0.52,
+          "r": 0.09,
+          "color": "#ffb45a",
+          "strength": 0.0,
+          "depth": 0.3,
+          "track": [
+            {
+              "t": 0,
+              "strength": 0.0
+            },
+            {
+              "t": 0.25,
+              "strength": 0.75,
+              "ease": "out"
+            },
+            {
+              "t": 1.1,
+              "strength": 0.0
+            }
+          ]
+        },
+        {
+          "kind": "actor",
+          "asset": "fox_walk",
+          "x": 0.12,
+          "y": 0.6,
+          "h": 0.23,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0.15,
+              "x": 0.12,
+              "y": 0.6,
+              "h": 0.23
+            },
+            {
+              "t": 3.1,
+              "x": 0.72,
+              "y": 0.7,
+              "h": 0.37,
+              "ease": "linear"
+            }
+          ],
+          "cells": [
+            {
+              "t": 0,
+              "cell": 0
+            }
+          ],
+          "cycle": {
+            "cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 7,
+            "from": 0.15,
+            "to": 9
+          },
+          "idle": {
+            "breathe": 0.006
+          }
+        },
+        {
+          "kind": "sprites",
+          "asset": "birds",
+          "count": 2,
+          "motion": "drift",
+          "speed": 0.12,
+          "size": [
+            0.05,
+            0.07
+          ],
+          "depth": 0.3,
+          "seed": 9,
+          "band": [
+            0.1,
+            0.24
+          ],
+          "cycle_fps": 8,
+          "dir": 1
+        }
+      ]
+    },
+    {
+      "id": "forest",
+      "dur": 3.8,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.35
+      },
+      "camera": {
+        "from": {
+          "x": 0.47,
+          "y": 0.5,
+          "zoom": 1.03
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.52,
+          "zoom": 1.1
+        },
+        "ease": "inOut"
+      },
+      "layers": [
+        {
+          "kind": "bg",
+          "asset": "forest",
+          "depth": 0
+        },
+        {
+          "kind": "glow",
+          "x": 0.66,
+          "y": 0.3,
+          "r": 0.22,
+          "color": "#ffcf7a",
+          "strength": 0.35,
+          "flicker": 0.05,
+          "depth": 0.2
+        },
+        {
+          "kind": "actor",
+          "asset": "fox_walk",
+          "x": -0.12,
+          "y": 0.68,
+          "h": 0.33,
+          "depth": 0.6,
+          "track": [
+            {
+              "t": 0,
+              "x": -0.12
+            },
+            {
+              "t": 2.0,
+              "x": 0.5,
+              "ease": "out"
+            }
+          ],
+          "cells": [
+            {
+              "t": 0,
+              "cell": 0
+            },
+            {
+              "t": 2.0,
+              "cell": 4
+            },
+            {
+              "t": 2.85,
+              "cell": 5
+            }
+          ],
+          "cycle": {
+            "cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "fps": 7,
+            "from": 0,
+            "to": 1.85
+          },
+          "idle": {
+            "breathe": 0.01
           }
         }
       ]

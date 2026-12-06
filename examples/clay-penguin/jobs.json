@@ -1,0 +1,143 @@
+[
+  {
+    "id": "char_penguin",
+    "kind": "character",
+    "model": "image",
+    "prompt": "Character design reference of a single a tiny round baby penguin puppet with an extra-big head, huge shiny black eyes with two white highlights each, rosy cheeks, a little orange beak and orange feet, wearing a mint-green knitted beanie with a fluffy pompom, made of hand-sculpted plasticine clay, soft satin sheen, subtle fingerprints and tool marks, slightly lumpy hand-made forms, rich saturated colours. Full body, standing upright, front three-quarter view, neutral friendly pose, arms relaxed, both feet visible. Centered, the whole puppet in frame with generous empty margin. Plain flat medium grey seamless studio background (#8a8a8a), soft even studio light, gentle contact shadow only. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no props unless described, no text.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "3:4"
+    },
+    "out": "raw/char_penguin.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0593
+  },
+  {
+    "id": "bg_snow",
+    "kind": "background",
+    "model": "image",
+    "prompt": "Empty miniature stop-motion film set, a little snowy clay landscape: a flat snow-covered ice floe in the foreground where a puppet can stand, soft rounded snowdrifts, a few small clay pine trees with snow caps, pastel blue icebergs and a soft pale-blue clay sky with a low winter sun behind. Every element made of hand-sculpted plasticine clay, soft satin sheen, subtle fingerprints and tool marks, slightly lumpy hand-made forms, rich saturated colours. Built as a real tabletop diorama: layered depth with a clear foreground, midground and background, open ground area in the lower third where a puppet can stand. Soft overcast daylight through a window, warm bounce light, gentle shadows. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting, cinematic composition, 4:5 frame. No characters, no animals, no people, no text, no logos. The miniature world fills the whole frame edge to edge; no studio, no table, no stands, no clamps, no room visible.",
+    "refs": [],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "4:5"
+    },
+    "out": "raw/bg_snow.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0593
+  },
+  {
+    "id": "sheet_penguin",
+    "kind": "sheet",
+    "model": "edit",
+    "prompt": "Stop-motion replacement pose sheet of the exact same puppet as in the reference image: the clay baby penguin puppet. Same materials, colours, proportions and size in every pose. 6 poses arranged in a strict grid of 2 rows by 3 columns, each pose centred in its own equal cell with wide empty space between cells, nothing touching or overlapping, every pose drawn at the same scale with the feet on the same baseline within its row. Poses, left to right, top to bottom: (1) waddling, leaning onto the left foot, flippers out; (2) waddling, leaning onto the right foot, flippers out; (3) sliding forward on its belly, flippers back, happy face; (4) standing up again, both flippers raised in joy, beak open laughing; (5) waving one flipper at the viewer, smiling; (6) looking up cross-eyed at a single snowflake landing on its beak, delighted. Plain flat medium grey seamless background (#8a8a8a) everywhere, even soft light, no shadows on the background, no grid lines, no numbers, no text.",
+    "refs": [
+      "raw/char_penguin.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "16:9"
+    },
+    "out": "raw/sheet_penguin.png",
+    "meta": {
+      "rows": 2,
+      "cols": 3,
+      "n": 6,
+      "neutral": 0,
+      "poses": [
+        "waddling, leaning onto the left foot, flippers out",
+        "waddling, leaning onto the right foot, flippers out",
+        "sliding forward on its belly, flippers back, happy face",
+        "standing up again, both flippers raised in joy, beak open laughing",
+        "waving one flipper at the viewer, smiling",
+        "looking up cross-eyed at a single snowflake landing on its beak, delighted"
+      ]
+    },
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "blink_penguin",
+    "kind": "variant",
+    "model": "edit",
+    "prompt": "Edit the reference image: the penguin's eyes are closed as two small happy curved lines, nothing else changes. Keep everything else exactly the same: same puppet, same pose, same framing, same position, same scale, same lighting, same plain grey background.",
+    "refs": [
+      "raw/char_penguin.png"
+    ],
+    "params": {
+      "resolution": "2K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/blink_penguin.png",
+    "meta": {},
+    "status": "done",
+    "cost": 0.0613
+  },
+  {
+    "id": "seg_peng_fl_l",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_penguin.png"
+    ],
+    "params": {
+      "prompt": "left flipper",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_peng_fl_l.png",
+    "meta": {
+      "text": "left flipper"
+    },
+    "status": "done",
+    "cost": 0.005
+  },
+  {
+    "id": "seg_peng_fl_r",
+    "kind": "segment",
+    "model": "segment",
+    "prompt": "",
+    "refs": [
+      "raw/char_penguin.png"
+    ],
+    "params": {
+      "prompt": "right flipper",
+      "apply_mask": false,
+      "return_multiple_masks": false
+    },
+    "out": "raw/seg_peng_fl_r.png",
+    "meta": {
+      "text": "right flipper"
+    },
+    "status": "done",
+    "cost": 0.005
+  },
+  {
+    "id": "back_peng",
+    "kind": "back",
+    "model": "edit",
+    "prompt": "The exact same puppet as in the reference image, turned around 180 degrees on the spot so we see it from behind: seen from behind at a back three-quarter angle, exactly the opposite side of the reference angle. Same materials, colours, proportions, size, height and position in the frame, same plain flat medium grey background (#8a8a8a), same soft studio light, gentle contact shadow only. Show only what would really be on its back (the back of the head, ears, hat, scarf knot, tail, back seams); no face, no eyes visible. Macro photograph of a real tabletop miniature, 50mm macro lens, shallow depth of field, soft photographic lighting. One character only, no text.",
+    "refs": [
+      "raw/char_penguin.png"
+    ],
+    "params": {
+      "resolution": "1K",
+      "output_format": "png",
+      "aspect_ratio": "auto"
+    },
+    "out": "raw/back_peng.png",
+    "meta": {
+      "turntable": "back"
+    },
+    "status": "done",
+    "cost": 0.0415
+  }
+]
