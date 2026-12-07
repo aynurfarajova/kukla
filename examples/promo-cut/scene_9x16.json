@@ -1,0 +1,1276 @@
+{
+  "film": {
+    "name": "kukla_reel",
+    "fps": 24,
+    "on": 2,
+    "width": 1080,
+    "height": 1920,
+    "style": "felt",
+    "safe": "reels",
+    "boil_px": 0,
+    "breathe": 0
+  },
+  "assets": {
+    "tt_fox": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_fox",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
+        }
+      ],
+      "size": [
+        464,
+        602
+      ],
+      "anchor": [
+        228,
+        591
+      ],
+      "ref_h": 580
+    },
+    "tt_bunny": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_bunny",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
+        }
+      ],
+      "size": [
+        408,
+        675
+      ],
+      "anchor": [
+        201,
+        663
+      ],
+      "ref_h": 647
+    },
+    "tt_wbear": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_wbear",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "02.png",
+          "mirror": true
+        },
+        {
+          "img": "01.png",
+          "mirror": true
+        }
+      ],
+      "size": [
+        408,
+        644
+      ],
+      "anchor": [
+        203,
+        633
+      ],
+      "ref_h": 611
+    },
+    "tt_penguin": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_penguin",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png",
+          "mirror": true
+        }
+      ],
+      "size": [
+        435,
+        648
+      ],
+      "anchor": [
+        217,
+        635
+      ],
+      "ref_h": 624
+    },
+    "tt_robot": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_robot",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
+        }
+      ],
+      "size": [
+        361,
+        649
+      ],
+      "anchor": [
+        179,
+        637
+      ],
+      "ref_h": 617
+    },
+    "tt_chick": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_chick",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png",
+          "mirror": true
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png",
+          "mirror": true
+        }
+      ],
+      "size": [
+        506,
+        646
+      ],
+      "anchor": [
+        256,
+        633
+      ],
+      "ref_h": 611
+    },
+    "tt_duck": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_duck",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
+        }
+      ],
+      "size": [
+        427,
+        581
+      ],
+      "anchor": [
+        214,
+        567
+      ],
+      "ref_h": 533
+    },
+    "tt_elephant": {
+      "type": "turntable",
+      "dir": "assets/turntables/tt_elephant",
+      "views": [
+        {
+          "img": "00.png"
+        },
+        {
+          "img": "01.png"
+        },
+        {
+          "img": "02.png"
+        },
+        {
+          "img": "03.png"
+        },
+        {
+          "img": "04.png"
+        },
+        {
+          "img": "05.png"
+        },
+        {
+          "img": "06.png"
+        },
+        {
+          "img": "07.png"
+        }
+      ],
+      "size": [
+        635,
+        557
+      ],
+      "anchor": [
+        323,
+        544
+      ],
+      "ref_h": 522
+    }
+  },
+  "shots": [
+    {
+      "id": "hook",
+      "dur": 3.8,
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_wbear",
+          "x": 0.45,
+          "y": 0.75,
+          "h": 0.28,
+          "speed": 150,
+          "platform": {
+            "glow": "#4fd8ff"
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.3,
+              "o": 1
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.13,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 5.5,
+          "glow": "#8b6cff99",
+          "lineGap": 1.15,
+          "lines": [
+            {
+              "text": "Bu videoda",
+              "t": 0.1,
+              "size": 0.085,
+              "color": "#f4f1ff"
+            },
+            {
+              "text": "heç bir video",
+              "t": 0.45,
+              "size": 0.1,
+              "color": "#4fd8ff"
+            },
+            {
+              "text": "model yoxdur.",
+              "t": 0.85,
+              "size": 0.1,
+              "color": "#4fd8ff"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.355,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 6,
+          "lines": [
+            {
+              "text": "Şəkil + kod. Hər video < 1$",
+              "t": 1.6,
+              "size": 0.05,
+              "color": "#f4f1ff",
+              "chip": "#ffffff1f",
+              "highlight": [
+                "1$"
+              ],
+              "accent": "#ffb547"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_paper",
+      "dur": 7.2,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.3
+      },
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "video",
+          "src": "assets/clips/kukla_papercraft.mp4",
+          "x": 0.45,
+          "y": 0.425,
+          "w": 0.74,
+          "h": 0.5203125,
+          "start": 1.6,
+          "glow": "#ff9a52"
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.125,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 6,
+          "glow": "#8b6cff88",
+          "lines": [
+            {
+              "text": "01  ·  Papercraft",
+              "t": 0.15,
+              "size": 0.058,
+              "color": "#f4f1ff",
+              "highlight": [
+                "01"
+              ],
+              "accent": "#4fd8ff"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.7,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 5,
+          "lines": [
+            {
+              "text": "8 şəkil 0 video model $0.48",
+              "t": 0.6,
+              "size": 0.046,
+              "color": "#f4f1ff",
+              "chip": "#ffffff1a",
+              "highlight": [
+                "$0.48"
+              ],
+              "accent": "#ffb547"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_wood",
+      "dur": 5.2,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.3
+      },
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "video",
+          "src": "assets/clips/kukla_wooden.mp4",
+          "x": 0.45,
+          "y": 0.425,
+          "w": 0.74,
+          "h": 0.5203125,
+          "start": 0.5,
+          "glow": "#e0a96b"
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.125,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 6,
+          "glow": "#8b6cff88",
+          "lines": [
+            {
+              "text": "02  ·  Taxta kukla",
+              "t": 0.15,
+              "size": 0.058,
+              "color": "#f4f1ff",
+              "highlight": [
+                "02"
+              ],
+              "accent": "#4fd8ff"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.7,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 5,
+          "lines": [
+            {
+              "text": "4 şəkil 0 video model $0.26",
+              "t": 0.6,
+              "size": 0.046,
+              "color": "#f4f1ff",
+              "chip": "#ffffff1a",
+              "highlight": [
+                "$0.26"
+              ],
+              "accent": "#ffb547"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_clay",
+      "dur": 5.2,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.3
+      },
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "video",
+          "src": "assets/clips/kukla_clay.mp4",
+          "x": 0.45,
+          "y": 0.425,
+          "w": 0.74,
+          "h": 0.5203125,
+          "start": 0.2,
+          "glow": "#4fd8ff"
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.125,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 6,
+          "glow": "#8b6cff88",
+          "lines": [
+            {
+              "text": "03  ·  Gil (plastilin)",
+              "t": 0.15,
+              "size": 0.058,
+              "color": "#f4f1ff",
+              "highlight": [
+                "03"
+              ],
+              "accent": "#4fd8ff"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.7,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 5,
+          "lines": [
+            {
+              "text": "5 şəkil 0 video model $0.31",
+              "t": 0.6,
+              "size": 0.046,
+              "color": "#f4f1ff",
+              "chip": "#ffffff1a",
+              "highlight": [
+                "$0.31"
+              ],
+              "accent": "#ffb547"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s_felt",
+      "dur": 5.0,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.3
+      },
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "video",
+          "src": "assets/clips/kukla_felt.mp4",
+          "x": 0.45,
+          "y": 0.425,
+          "w": 0.74,
+          "h": 0.5203125,
+          "start": 5.8,
+          "glow": "#ff6b6b"
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.125,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 6,
+          "glow": "#8b6cff88",
+          "lines": [
+            {
+              "text": "04  ·  Keçə",
+              "t": 0.15,
+              "size": 0.058,
+              "color": "#f4f1ff",
+              "highlight": [
+                "04"
+              ],
+              "accent": "#4fd8ff"
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.7,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 5,
+          "lines": [
+            {
+              "text": "9 şəkil 0 video model $0.56",
+              "t": 0.6,
+              "size": 0.046,
+              "color": "#f4f1ff",
+              "chip": "#ffffff1a",
+              "highlight": [
+                "$0.56"
+              ],
+              "accent": "#ffb547"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lineup",
+      "dur": 5.8,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.3
+      },
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.12,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 5,
+          "glow": "#8b6cff88",
+          "lineGap": 1.2,
+          "lines": [
+            {
+              "text": "8 personaj. 5 stil.",
+              "t": 0.1,
+              "size": 0.075,
+              "color": "#f4f1ff",
+              "highlight": [
+                "8",
+                "5"
+              ],
+              "accent": "#4fd8ff"
+            },
+            {
+              "text": "Hamısı kodda fırlanır.",
+              "t": 0.7,
+              "size": 0.058,
+              "color": "#f4f1ff",
+              "highlight": [
+                "kodda"
+              ],
+              "accent": "#ffb547"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_fox",
+          "x": 0.25,
+          "y": 0.355,
+          "h": 0.115,
+          "speed": 150,
+          "start": 25,
+          "dir": 1,
+          "platform": {
+            "glow": "#4fd8ff",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.3,
+              "o": 0
+            },
+            {
+              "t": 0.6,
+              "o": 1
+            },
+            {
+              "t": 0.3,
+              "y": 0.375
+            },
+            {
+              "t": 0.6499999999999999,
+              "y": 0.355,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_bunny",
+          "x": 0.65,
+          "y": 0.355,
+          "h": 0.125,
+          "speed": 150,
+          "start": 65,
+          "dir": -1,
+          "platform": {
+            "glow": "#4fd8ff",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.42,
+              "o": 0
+            },
+            {
+              "t": 0.72,
+              "o": 1
+            },
+            {
+              "t": 0.42,
+              "y": 0.375
+            },
+            {
+              "t": 0.77,
+              "y": 0.355,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_wbear",
+          "x": 0.25,
+          "y": 0.49,
+          "h": 0.125,
+          "speed": 150,
+          "start": 105,
+          "dir": 1,
+          "platform": {
+            "glow": "#8b6cff",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.54,
+              "o": 0
+            },
+            {
+              "t": 0.8400000000000001,
+              "o": 1
+            },
+            {
+              "t": 0.54,
+              "y": 0.51
+            },
+            {
+              "t": 0.89,
+              "y": 0.49,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_penguin",
+          "x": 0.65,
+          "y": 0.49,
+          "h": 0.125,
+          "speed": 150,
+          "start": 145,
+          "dir": -1,
+          "platform": {
+            "glow": "#8b6cff",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.6599999999999999,
+              "o": 0
+            },
+            {
+              "t": 0.96,
+              "o": 1
+            },
+            {
+              "t": 0.6599999999999999,
+              "y": 0.51
+            },
+            {
+              "t": 1.0099999999999998,
+              "y": 0.49,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_robot",
+          "x": 0.25,
+          "y": 0.625,
+          "h": 0.125,
+          "speed": 150,
+          "start": 185,
+          "dir": 1,
+          "platform": {
+            "glow": "#ffb547",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.78,
+              "o": 0
+            },
+            {
+              "t": 1.08,
+              "o": 1
+            },
+            {
+              "t": 0.78,
+              "y": 0.645
+            },
+            {
+              "t": 1.13,
+              "y": 0.625,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_chick",
+          "x": 0.65,
+          "y": 0.625,
+          "h": 0.125,
+          "speed": 150,
+          "start": 225,
+          "dir": -1,
+          "platform": {
+            "glow": "#ffb547",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.8999999999999999,
+              "o": 0
+            },
+            {
+              "t": 1.2,
+              "o": 1
+            },
+            {
+              "t": 0.8999999999999999,
+              "y": 0.645
+            },
+            {
+              "t": 1.25,
+              "y": 0.625,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_duck",
+          "x": 0.25,
+          "y": 0.76,
+          "h": 0.125,
+          "speed": 150,
+          "start": 265,
+          "dir": 1,
+          "platform": {
+            "glow": "#ff6b9a",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 1.02,
+              "o": 0
+            },
+            {
+              "t": 1.32,
+              "o": 1
+            },
+            {
+              "t": 1.02,
+              "y": 0.78
+            },
+            {
+              "t": 1.37,
+              "y": 0.76,
+              "ease": "out"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_elephant",
+          "x": 0.65,
+          "y": 0.76,
+          "h": 0.095,
+          "speed": 150,
+          "start": 305,
+          "dir": -1,
+          "platform": {
+            "glow": "#ff6b9a",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 1.14,
+              "o": 0
+            },
+            {
+              "t": 1.44,
+              "o": 1
+            },
+            {
+              "t": 1.14,
+              "y": 0.78
+            },
+            {
+              "t": 1.4899999999999998,
+              "y": 0.76,
+              "ease": "out"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "dur": 8.0,
+      "in": {
+        "kind": "dissolve",
+        "dur": 0.35
+      },
+      "layers": [
+        {
+          "kind": "backdrop",
+          "colors": [
+            "#090b15",
+            "#1a1035"
+          ],
+          "glow": "#8b6cff",
+          "grid": 0.05
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.125,
+          "font": "Comic Relief AZ",
+          "wps": 4.0,
+          "color": "#f4f1ff",
+          "glow": "#8b6cff66",
+          "lines": [
+            {
+              "text": "Bu GitHub reposu ilə",
+              "t": 0.3,
+              "size": 0.066
+            },
+            {
+              "text": "belə videoları",
+              "t": 0.85,
+              "size": 0.066
+            },
+            {
+              "text": "1$-dan da az xərcləyərək",
+              "t": 1.3,
+              "size": 0.064,
+              "highlight": [
+                "1$-dan",
+                "az"
+              ],
+              "accent": "#ffb547"
+            },
+            {
+              "text": "hazırlaya bilərsiniz.",
+              "t": 2.1,
+              "size": 0.066
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "x": 0.45,
+          "width": 0.8,
+          "y": 0.385,
+          "font": "Inter Display",
+          "weight": 900,
+          "wps": 6,
+          "lineGap": 1.35,
+          "lines": [
+            {
+              "text": "Pulsuz · açıq mənbə · MIT",
+              "t": 2.9,
+              "size": 0.04,
+              "color": "#c9c3e6"
+            },
+            {
+              "text": "github.com/",
+              "t": 3.2,
+              "size": 0.05,
+              "color": "#f4f1ff"
+            },
+            {
+              "text": "aynurfarajova/kukla",
+              "t": 3.45,
+              "size": 0.078,
+              "color": "#4fd8ff",
+              "glow": "#4fd8ff"
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_fox",
+          "x": 0.2,
+          "y": 0.765,
+          "h": 0.12,
+          "speed": 130,
+          "platform": {
+            "glow": "#ffb547",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.4,
+              "o": 0
+            },
+            {
+              "t": 0.75,
+              "o": 1
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_penguin",
+          "x": 0.45,
+          "y": 0.775,
+          "h": 0.13,
+          "speed": -130,
+          "platform": {
+            "glow": "#4fd8ff",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.55,
+              "o": 0
+            },
+            {
+              "t": 0.9,
+              "o": 1
+            }
+          ]
+        },
+        {
+          "kind": "turntable",
+          "asset": "tt_bunny",
+          "x": 0.7,
+          "y": 0.765,
+          "h": 0.13,
+          "speed": 130,
+          "start": 180,
+          "platform": {
+            "glow": "#ff6b9a",
+            "rx": 0.5
+          },
+          "track": [
+            {
+              "t": 0,
+              "o": 0
+            },
+            {
+              "t": 0.7,
+              "o": 0
+            },
+            {
+              "t": 1.05,
+              "o": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "grade": {
+    "tint": "#120a26",
+    "tint_amount": 0.0,
+    "vignette": 0.15,
+    "grain": 0.02,
+    "bloom": 0.1
+  },
+  "shadow": {
+    "kind": "contact",
+    "strength": 0.45,
+    "width": 0.75
+  },
+  "caption_style": {
+    "font": "Montserrat",
+    "weight": 800,
+    "size": 0.045,
+    "color": "#fff8ee",
+    "stroke": "#1b2238"
+  },
+  "captions": [],
+  "fonts": [
+    {
+      "family": "Comic Relief AZ",
+      "src": "assets/fonts/ComicReliefAZ-Bold.ttf",
+      "weight": 700
+    },
+    {
+      "family": "Inter Display",
+      "src": "assets/fonts/InterDisplay-Black.otf",
+      "weight": 900
+    }
+  ],
+  "audio": {
+    "music": "audio/music.mp3",
+    "music_start": 58,
+    "music_gain": -4,
+    "target_lufs": -14,
+    "mix": "audio/mix.wav"
+  },
+  "end_card": {
+    "logo": "assets/brand/logo.png",
+    "motto": "Beyond automation, into transformation",
+    "dur": 2.6,
+    "bg": "#f6f1e7",
+    "accent": "#2f6fd6"
+  }
+}

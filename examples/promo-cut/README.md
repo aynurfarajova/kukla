@@ -9,3 +9,5 @@ text chips (images used, fal.ai spend from the ledger). The [character line-up](
 
 To rebuild: render the four films, copy their MP4s to `assets/clips/`, copy the turntable assets, then
 `kukla.py render <film>` and `kukla.py sound <film>` with your own music file in `audio/`.
+
+`scene_9x16.json` is the Instagram Reels / TikTok cut (1080×1920): the same shots laid out inside the platform safe zone (`"safe": "reels"`), with the GitHub address on screen instead of a comment call. $0.00.
